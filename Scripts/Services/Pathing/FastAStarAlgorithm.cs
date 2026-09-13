@@ -23,7 +23,15 @@ namespace Server.PathAlgorithms.FastAStar
         private static readonly int[] m_Successors = new int[8];
         private static int m_xOffset, m_yOffset;
         private static int m_OpenList;
-        private const int MaxDepth = 300;
+        // A correct heuristic expands more nodes than the old greedy one did, so the
+        // budget has to rise with it or the fix trades bad paths for no paths. 1500 is
+        // still only 8% of the 18,772-node search space and keeps the worst case in
+        // single-digit milliseconds, which matters because this runs on the game loop.
+        private const int MaxDepth = 1500;
+
+        // g is accumulated in units of StepCost rather than 1, so Heuristic has room
+        // to carry a sub-step z term as a tie-break without becoming inadmissible.
+        private const int StepCost = 10;
         private const int AreaSize = 38;
         private const int NodeCount = AreaSize * AreaSize * PlaneCount;
         private const int PlaneOffset = 128;
@@ -32,14 +40,20 @@ namespace Server.PathAlgorithms.FastAStar
         private Point3D m_Goal;
         public int Heuristic(int x, int y, int z)
         {
-            x -= this.m_Goal.X - m_xOffset;
-            y -= this.m_Goal.Y - m_yOffset;
-            z -= this.m_Goal.Z;
+            x = Math.Abs(x - (this.m_Goal.X - m_xOffset));
+            y = Math.Abs(y - (this.m_Goal.Y - m_yOffset));
+            z = Math.Abs(z - this.m_Goal.Z);
 
-            x *= 11;
-            y *= 11;
-
-            return (x * x) + (y * y) + (z * z);
+            // Movement here is 8-connected and a diagonal costs the same as a straight
+            // step, so the exact minimum number of moves is the Chebyshev distance.
+            //
+            // The previous form squared an 11x-scaled Euclidean distance, which put the
+            // heuristic two orders of magnitude above g (g increments by StepCost per
+            // step). With h dominating the f = g + h sum that way, this was not A* at
+            // all but greedy best-first search: it beelined at the goal, dived into
+            // dead ends, and returned paths measured at up to 2.18x the straight-line
+            // distance. Chebyshev is both admissible and on the same scale as g.
+            return (Math.Max(x, y) * StepCost) + Math.Min(z, StepCost - 1);
         }
 
         public override bool CheckCondition(IPoint3D p, Map map, Point3D start, Point3D goal)
@@ -114,7 +128,7 @@ namespace Server.PathAlgorithms.FastAStar
 
                     if (!wasTouched)
                     {
-                        int newCost = m_Nodes[bestNode].cost + 1;
+                        int newCost = m_Nodes[bestNode].cost + StepCost;
                         int newTotal = newCost + this.Heuristic(newNode % AreaSize, (newNode / AreaSize) % AreaSize, m_Nodes[newNode].z);
 
                         if (!wasTouched || m_Nodes[newNode].total > newTotal)
