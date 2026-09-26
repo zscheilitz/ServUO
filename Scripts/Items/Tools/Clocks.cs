@@ -6,6 +6,7 @@ using System.Linq;
 using Server.Multis;
 using Server.Gumps;
 using Server.ContextMenus;
+using Server.Commands;
 #endregion
 
 namespace Server.Items
@@ -29,6 +30,110 @@ namespace Server.Items
         public const double MinutesPerUODay = SecondsPerUOMinute * 24;
 
         private static readonly DateTime WorldStart = new DateTime(1997, 9, 1);
+
+        /// <summary>
+        /// A shift applied to the whole world clock, for watching behaviour that only
+        /// happens at a particular hour without waiting for that hour to come round.
+        ///
+        /// Applied here rather than in any one consumer on purpose: LightCycle, the moon
+        /// phases and anything that schedules by the hour all read GetTime, so shifting
+        /// it moves the sky and the schedules together. In the units of Elapsed, so five
+        /// minutes of it move the world an hour. Not persisted: a restart drops the shift,
+        /// which is the right default for something left set by accident. Set with
+        /// [WorldClock offset, in world hours.
+        /// </summary>
+        public static TimeSpan Offset { get; set; }
+
+        // -- the world clock on the tick -----------------------------------------------
+        //
+        // Stock world time is the wall clock: UtcNow - WorldStart. With Clock.OnTick it is
+        // Core.TickCount instead, the clock every timer and deadline already runs on, so
+        // when the tick is driven faster than real time (FastClock) the day compresses
+        // with it, and the calendar stands still while the shard is down. The elapsed
+        // time is saved with the world (Saves/Clock/Clock.bin) so a fast-forwarded day
+        // survives a restart. With no saved clock the shard starts from the wall clock,
+        // so switching this on changes nothing until the shard is next compressed or
+        // down. The file is written in either mode, so they hand over without a jump.
+
+        private static readonly string FilePath = System.IO.Path.Combine("Saves", "Clock", "Clock.bin");
+
+        private static TimeSpan m_Base;
+        private static long m_BaseTick;
+        private static bool m_Loaded;
+
+        /// <summary>Whether world time follows Core.TickCount (Clock.OnTick) or the wall clock.</summary>
+        public static bool OnTick { get; private set; }
+
+        /// <summary>True when the clock was read from the save rather than the wall clock.</summary>
+        public static bool FromSave { get { return m_Loaded; } }
+
+        /// <summary>World time since WorldStart.</summary>
+        public static TimeSpan Elapsed
+        {
+            get
+            {
+                return OnTick
+                    ? m_Base + TimeSpan.FromMilliseconds(Core.TickCount - m_BaseTick)
+                    : DateTime.UtcNow - WorldStart;
+            }
+        }
+
+        /// <summary>
+        /// The world's own instant: the epoch plus Elapsed. On the wall clock this is
+        /// DateTime.UtcNow. On the tick it runs with the shard, compresses under
+        /// FastClock and is saved with the world. Use it to stamp when something happened
+        /// in the world and for game deadlines that must survive a restart; keep
+        /// DateTime.UtcNow for log stamps, file names and real-world timeouts.
+        /// </summary>
+        public static DateTime Now { get { return WorldStart + Elapsed; } }
+
+        public static void SetElapsed(TimeSpan elapsed)
+        {
+            m_Base = elapsed;
+            m_BaseTick = Core.TickCount;
+        }
+
+        public static void Configure()
+        {
+            OnTick = Config.Get("Clock.OnTick", false);
+
+            EventSink.WorldLoad += OnLoad;
+            EventSink.WorldSave += OnSave;
+        }
+
+        private static void OnSave(WorldSaveEventArgs e)
+        {
+            Persistence.Serialize(
+                FilePath,
+                writer =>
+                {
+                    writer.Write(0); // version
+                    writer.Write(Elapsed.Ticks);
+                });
+        }
+
+        private static void OnLoad()
+        {
+            Persistence.Deserialize(
+                FilePath,
+                reader =>
+                {
+                    var version = reader.ReadInt();
+
+                    if (version == 0)
+                    {
+                        var saved = TimeSpan.FromTicks(reader.ReadLong());
+
+                        if (OnTick)
+                        {
+                            SetElapsed(saved);
+                            m_Loaded = true;
+                        }
+                    }
+                });
+        }
+
+
 
 		public static DateTime ServerStart { get; private set; }
 
@@ -59,7 +164,75 @@ namespace Server.Items
         {
 			ServerStart = DateTime.UtcNow;
 
+            CommandSystem.Register("WorldClock", AccessLevel.GameMaster, WorldClock_OnCommand);
+
+            if (OnTick)
+            {
+                if (!m_Loaded)
+                {
+                    SetElapsed(DateTime.UtcNow - WorldStart);
+                }
+
+                int hours, minutes;
+                GetTime(null, 0, 0, out hours, out minutes);
+
+                Console.WriteLine(
+                    "Clock: world time on the tick, {0} since the epoch ({1}); {2:00}:{3:00} at the origin",
+                    Describe(Elapsed), m_Loaded ? "from the save" : "from the wall clock", hours, minutes);
+            }
+
             Timer.DelayCall(TimeSpan.FromSeconds(2), TimeSpan.FromSeconds(2), ClockTime.Tick_Callback);
+        }
+
+        private static string Describe(TimeSpan span)
+        {
+            return span.TotalDays >= 1.0
+                ? String.Format("{0:N0} days", span.TotalDays)
+                : String.Format("{0:N0} hours", span.TotalHours);
+        }
+
+        [Usage("WorldClock [offset <hours>|offset off]")]
+        [Description("Reports the world clock where you stand. offset shifts it by that many world hours until the next restart.")]
+        private static void WorldClock_OnCommand(CommandEventArgs e)
+        {
+            var from = e.Mobile;
+
+            if (e.Length > 0)
+            {
+                var arg = e.Length > 1 ? e.GetString(1) : "";
+                double hours;
+
+                if (!e.GetString(0).Equals("offset", StringComparison.OrdinalIgnoreCase))
+                {
+                    from.SendMessage("Usage: [WorldClock [offset <hours>|offset off]");
+                    return;
+                }
+
+                if (arg.Equals("off", StringComparison.OrdinalIgnoreCase))
+                {
+                    Offset = TimeSpan.Zero;
+                }
+                else if (Double.TryParse(arg, out hours))
+                {
+                    Offset = TimeSpan.FromSeconds(hours * 60.0 * SecondsPerUOMinute);
+                }
+                else
+                {
+                    from.SendMessage("Usage: [WorldClock [offset <hours>|offset off]");
+                    return;
+                }
+            }
+
+            int h, m;
+            GetTime(from.Map, from.X, from.Y, out h, out m);
+
+            from.SendMessage(
+                "World time here is {0:00}:{1:00}; {2} since the epoch, {3}{4}.",
+                h,
+                m,
+                Describe(Elapsed),
+                OnTick ? (m_Loaded ? "on the tick from the save" : "on the tick from the wall clock") : "on the wall clock",
+                Offset == TimeSpan.Zero ? "" : String.Format(", shifted {0:+0.##;-0.##} world hours", Offset.TotalSeconds / (60.0 * SecondsPerUOMinute)));
         }
 
         public override void GetContextMenuEntries(Mobile from, List<ContextMenuEntry> list)
@@ -92,7 +265,7 @@ namespace Server.Items
 
         public static void GetTime(Map map, int x, int y, out int hours, out int minutes, out int totalMinutes)
         {
-			var timeSpan = DateTime.UtcNow - WorldStart;
+			var timeSpan = Elapsed + Offset;
 
             totalMinutes = (int)(timeSpan.TotalSeconds / SecondsPerUOMinute);
 
