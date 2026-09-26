@@ -7,13 +7,18 @@ namespace Server
     {
         // Should we use pathfinding? 'false' for not
         private static readonly bool Enabled = true;
-        private static readonly TimeSpan RepathDelay = TimeSpan.FromSeconds(2.0);
+        // Milliseconds on Core.TickCount rather than a TimeSpan on the wall clock. Every
+        // other deadline in the server is scheduled this way, and it is what lets the
+        // repath rate compress with the rest of the game when the clock is driven faster
+        // than real time: on DateTime.UtcNow a shard running at speed grants a stale path
+        // two full seconds of its own accelerated time to be wrong in.
+        private const int RepathDelayMs = 2000;
         private readonly Mobile m_From;
         private readonly IPoint3D m_Goal;
         private MovementPath m_Path;
         private int m_Index;
         private Point3D m_Next, m_LastGoalLoc;
-        private DateTime m_LastPathTime;
+        private long m_LastPathTime;
         private MoveMethod m_Mover;
         public PathFollower(Mobile from, IPoint3D goal)
         {
@@ -89,7 +94,8 @@ namespace Server
 
             if (this.m_Path == null)
                 repath = true;
-            else if ((!this.m_Path.Success || goal != this.m_LastGoalLoc) && (this.m_LastPathTime + RepathDelay) <= DateTime.UtcNow)
+            else if ((!this.m_Path.Success || goal != this.m_LastGoalLoc) &&
+                     Core.TickCount - this.m_LastPathTime >= RepathDelayMs)
                 repath = true;
             else if (this.m_Path.Success && this.Check(this.m_From.Location, this.m_LastGoalLoc, 0))
                 repath = true;
@@ -97,7 +103,7 @@ namespace Server
             if (!repath)
                 return false;
 
-            this.m_LastPathTime = DateTime.UtcNow;
+            this.m_LastPathTime = Core.TickCount;
             this.m_LastGoalLoc = goal;
 
             this.m_Path = new MovementPath(this.m_From, goal);
