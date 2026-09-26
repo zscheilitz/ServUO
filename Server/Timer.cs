@@ -311,12 +311,93 @@ namespace Server
 				m_Signal.Set();
 			}
 
-			public void TimerMain()
+			private static volatile bool m_Paused;
+			private static readonly ManualResetEvent m_PausedAck = new ManualResetEvent(false);
+
+			public static bool Paused { get { return m_Paused; } }
+
+			/// <summary>
+			///     Park the timer thread so that another thread can drive <see cref="StepOnce" /> itself.
+			///     Returns once the thread is known to be outside a pass.
+			///
+			///     Without that handshake an accelerated driver would race the thread over
+			///     m_NextPriorities and t.m_Next, and the fights it produced would not be reproducible.
+			/// </summary>
+			public static bool Pause(int timeoutMs)
+			{
+				m_Paused = true;
+				m_Signal.Set();
+
+				return m_PausedAck.WaitOne(timeoutMs, false);
+			}
+
+			public static void Resume()
+			{
+				m_PausedAck.Reset();
+				m_Paused = false;
+				m_Signal.Set();
+			}
+
+			/// <summary>
+			///     One pass over the timer wheels: promote everything now due onto the execution queue.
+			///     The timer thread calls this in a loop; an accelerated run parks that thread and calls
+			///     it directly, once per clock step, so that time and timers advance in lockstep.
+			/// </summary>
+			/// <returns>True if anything was queued, meaning the main loop has work to do.</returns>
+			public static bool StepOnce()
 			{
 				long now;
 				int i, j;
-				bool loaded;
 
+				ProcessChanged();
+
+				var loaded = false;
+
+				for (i = 0; i < m_Timers.Length; i++)
+				{
+					now = Core.TickCount;
+
+					if (now < m_NextPriorities[i])
+					{
+						break;
+					}
+
+					m_NextPriorities[i] = now + m_PriorityDelays[i];
+
+					for (j = 0; j < m_Timers[i].Count; j++)
+					{
+						var t = m_Timers[i][j];
+
+						if (t.m_Queued || now <= t.m_Next)
+						{
+							continue;
+						}
+
+						t.m_Queued = true;
+
+						lock (m_Queue)
+						{
+							m_Queue.Enqueue(t);
+						}
+
+						loaded = true;
+
+						if (t.m_Count != 0 && (++t.m_Index >= t.m_Count))
+						{
+							t.Stop();
+						}
+						else
+						{
+							t.m_Next = now + t.m_Interval;
+						}
+					}
+				}
+
+				return loaded;
+			}
+
+			public void TimerMain()
+			{
 				while (!Core.Closing)
 				{
 					if (World.Loading || World.Saving)
@@ -325,51 +406,14 @@ namespace Server
 						continue;
 					}
 
-					ProcessChanged();
-
-					loaded = false;
-
-					for (i = 0; i < m_Timers.Length; i++)
+					if (m_Paused)
 					{
-						now = Core.TickCount;
-
-						if (now < m_NextPriorities[i])
-						{
-							break;
-						}
-
-						m_NextPriorities[i] = now + m_PriorityDelays[i];
-
-						for (j = 0; j < m_Timers[i].Count; j++)
-						{
-							var t = m_Timers[i][j];
-
-							if (t.m_Queued || now <= t.m_Next)
-							{
-								continue;
-							}
-
-							t.m_Queued = true;
-
-							lock (m_Queue)
-							{
-								m_Queue.Enqueue(t);
-							}
-
-							loaded = true;
-
-							if (t.m_Count != 0 && (++t.m_Index >= t.m_Count))
-							{
-								t.Stop();
-							}
-							else
-							{
-								t.m_Next = now + t.m_Interval;
-							}
-						}
+						m_PausedAck.Set();
+						m_Signal.WaitOne(1, false);
+						continue;
 					}
 
-					if (loaded)
+					if (StepOnce())
 					{
 						Core.Set();
 					}
