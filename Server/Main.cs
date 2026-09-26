@@ -95,7 +95,75 @@ namespace Server
 
         private static readonly long _TickOrigin = Stopwatch.GetTimestamp();
 
-        public static long TickCount => (Stopwatch.GetTimestamp() - _TickOrigin) * 1000L / Stopwatch.Frequency;
+        private static long _ClockOffset;
+        private static long _VirtualTicks = -1;
+
+        /// <summary>
+        ///     Milliseconds since process start, straight off the real monotonic clock.
+        /// </summary>
+        public static long RealTickCount => (Stopwatch.GetTimestamp() - _TickOrigin) * 1000L / Stopwatch.Frequency;
+
+        /// <summary>
+        ///     The clock everything schedules against.
+        ///
+        ///     Under a virtual clock this only moves when <see cref="AdvanceClock" /> says so, which is
+        ///     what lets a headless run outpace real time: every combat deadline in the server is
+        ///     "TickCount + n milliseconds", so lying about TickCount compresses all of them together.
+        ///
+        ///     Monotonic across every transition. Entering the virtual clock seeds it from the real one;
+        ///     leaving banks the difference in an offset. Time never runs backwards, because a backwards
+        ///     step would strand every already-scheduled timer in the future.
+        /// </summary>
+        public static long TickCount
+        {
+            get
+            {
+                var virt = Volatile.Read(ref _VirtualTicks);
+
+                return virt >= 0 ? virt : RealTickCount + Volatile.Read(ref _ClockOffset);
+            }
+        }
+
+        public static bool VirtualClock => Volatile.Read(ref _VirtualTicks) >= 0;
+
+        /// <summary>
+        ///     Detach from the real clock. Idempotent.
+        /// </summary>
+        public static void BeginVirtualClock()
+        {
+            if (Volatile.Read(ref _VirtualTicks) < 0)
+            {
+                Volatile.Write(ref _VirtualTicks, RealTickCount + Volatile.Read(ref _ClockOffset));
+            }
+        }
+
+        /// <summary>
+        ///     Reattach to the real clock, keeping whatever time the virtual clock reached. Idempotent.
+        /// </summary>
+        public static void EndVirtualClock()
+        {
+            var virt = Volatile.Read(ref _VirtualTicks);
+
+            if (virt >= 0)
+            {
+                Volatile.Write(ref _ClockOffset, virt - RealTickCount);
+                Volatile.Write(ref _VirtualTicks, -1);
+            }
+        }
+
+        /// <summary>
+        ///     Move the virtual clock forward. A no-op on the real clock, so a caller that forgets to
+        ///     check degrades to normal speed rather than to nonsense.
+        /// </summary>
+        public static void AdvanceClock(long milliseconds)
+        {
+            var virt = Volatile.Read(ref _VirtualTicks);
+
+            if (virt >= 0 && milliseconds > 0)
+            {
+                Volatile.Write(ref _VirtualTicks, virt + milliseconds);
+            }
+        }
 
         public static readonly bool Is64Bit = Environment.Is64BitProcess;
 
