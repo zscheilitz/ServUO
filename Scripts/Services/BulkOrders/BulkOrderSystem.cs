@@ -165,6 +165,26 @@ namespace Server.Engines.BulkOrders
             }
         }
 
+        /// <summary>
+        /// Bulk orders are not launch content. The blacksmith's system arrived with
+        /// Publish 14, 30 November 2001; the tailor's with Publish 16, 12 July 2002;
+        /// every other craft came with the reworked system years later. ServUO has no
+        /// publish-level flag, so each is gated on the first expansion released past
+        /// its publish date.
+        /// </summary>
+        public static bool SupportsBODType(BODType type)
+        {
+            switch (type)
+            {
+                case BODType.Smith:
+                    return Core.LBR;
+                case BODType.Tailor:
+                    return Core.AOS;
+                default:
+                    return NewSystemEnabled;
+            }
+        }
+
         public static bool CanGetBulkOrder(Mobile m, BODType type)
         {
             BODContext context = GetContext(m);
