@@ -37,6 +37,13 @@ namespace Server.Items
             if (this.Deleted || !from.CanSee(this))
                 return false;
 
+            // Bones became a collectable resource with Publish 16, 12 July 2002.
+            if (!Core.AOS)
+            {
+                from.SendLocalizedMessage(502440); // Scissors can not be used on that to produce anything.
+                return false;
+            }
+
             base.ScissorHelper(from, new Bone(), Utility.RandomMinMax(10, 15));
 
             return true;

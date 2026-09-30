@@ -33,7 +33,8 @@ namespace Server.Engines.BulkOrders
 
                 BulkMaterialType material;
 
-                if (useMaterials)
+                // The leather types are Publish 16 content, as this system is.
+                if (useMaterials && Core.AOS)
                     material = GetRandomMaterial(BulkMaterialType.Spined, m_TailoringMaterialChances);
                 else
                     material = BulkMaterialType.None;

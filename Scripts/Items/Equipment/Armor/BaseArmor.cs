@@ -424,7 +424,11 @@ namespace Server.Items
                 if (m_Protection != ArmorProtectionLevel.Regular)
                     ar += 10 + (5 * (int)m_Protection);
 
-                switch ( m_Resource )
+                // Publish 16, 12 July 2002: "Armor crafted with colored ore now
+                // yields better armor ratings the more rare the ore type." The same
+                // publish added spined, horned and barbed leather. Before it the
+                // resource was colour alone and no material paid armour rating.
+                switch ( Core.AOS ? m_Resource : CraftResource.None )
                 {
                     case CraftResource.DullCopper:
                         ar += 2;

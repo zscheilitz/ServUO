@@ -2222,7 +2222,9 @@ namespace Server.Mobiles
                     Item leather = null;
                     var cutHides = (with is SkinningKnife && from.FindItemOnLayer(Layer.OneHanded) == with) || special || with is ButchersWarCleaver;
 
-                    switch (HideType)
+                    // Spined, horned and barbed leather arrived with Publish 16,
+                    // 12 July 2002. Before it every hide was a plain hide.
+                    switch (Core.AOS ? HideType : HideType.Regular)
                     {
                         default:
                         case HideType.Regular:
@@ -5646,7 +5648,7 @@ namespace Server.Mobiles
         {
             switch (Utility.Random(6))
             {
-                case 0: PackItem(new Bone()); break;
+                case 0: PackItem(Core.AOS ? (Item)new Bone() : new BonePile()); break;
                 case 1: PackItem(new RibCage()); break;
                 case 2: PackItem(new RibCage()); break;
                 case 3: PackItem(new BonePile()); break;
@@ -5664,7 +5666,7 @@ namespace Server.Mobiles
                 case 2: PackItem(new Torso()); break;
                 case 3: PackItem(new RightLeg()); break;
                 case 4: PackItem(new LeftLeg()); break;
-                case 5: PackItem(new Bone()); break;
+                case 5: PackItem(Core.AOS ? (Item)new Bone() : new BonePile()); break;
                 case 6: PackItem(new RibCage()); break;
                 case 7: PackItem(new BonePile()); break;
             }
