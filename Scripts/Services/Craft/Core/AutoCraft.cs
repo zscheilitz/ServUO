@@ -89,7 +89,8 @@ namespace Server.Engines.Craft
                 CraftSubResCol res = (m_CraftItem.UseSubRes2 ? m_CraftSystem.CraftSubRes2 : m_CraftSystem.CraftSubRes);
                 int resIndex = (m_CraftItem.UseSubRes2 ? context.LastResourceIndex2 : context.LastResourceIndex);
 
-                if (resIndex > -1)
+                // A serialized pick can outlive the row it picked.
+                if (resIndex > -1 && resIndex < res.Count)
                     m_TypeRes = res.GetAt(resIndex).ItemType;
             }
 

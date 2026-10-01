@@ -168,7 +168,9 @@ namespace Server.Engines.Craft
 
                 Type resourceType = craftSystem.CraftSubRes.ResType;
 
-                if (resIndex > -1)
+                // A CraftContext serializes this index, so a world saved while the
+                // collection was longer hands back an index that is no longer in it.
+                if (resIndex > -1 && resIndex < craftSystem.CraftSubRes.Count)
                 {
                     CraftSubRes subResource = craftSystem.CraftSubRes.GetAt(resIndex);
 
@@ -220,7 +222,7 @@ namespace Server.Engines.Craft
 
                 Type resourceType = craftSystem.CraftSubRes2.ResType;
 
-                if (resIndex > -1)
+                if (resIndex > -1 && resIndex < craftSystem.CraftSubRes2.Count)
                 {
                     CraftSubRes subResource = craftSystem.CraftSubRes2.GetAt(resIndex);
 

@@ -190,6 +190,11 @@ namespace Server.Engines.Craft
             if (context != null)
                 resIndex = (m_CraftItem.UseSubRes2 ? context.LastResourceIndex2 : context.LastResourceIndex);
 
+            // The same stale-index guard: a serialized pick can outlive
+            // the row it picked.
+            if (resIndex >= res.Count)
+                resIndex = -1;
+
             bool allRequiredSkills = true;
             double chance = m_CraftItem.GetSuccessChance(m_From, resIndex > -1 ? res.GetAt(resIndex).ItemType : null, m_CraftSystem, false, ref allRequiredSkills);
             double excepChance = m_CraftItem.GetExceptionalChance(m_CraftSystem, chance, m_From);
@@ -228,6 +233,11 @@ namespace Server.Engines.Craft
 
             if (context != null)
                 resIndex = (m_CraftItem.UseSubRes2 ? context.LastResourceIndex2 : context.LastResourceIndex);
+
+            // The same stale-index guard: a serialized pick can outlive
+            // the row it picked.
+            if (resIndex >= res.Count)
+                resIndex = -1;
 
             bool cropScroll = (m_CraftItem.Resources.Count > 1) &&
                               m_CraftItem.Resources.GetAt(m_CraftItem.Resources.Count - 1).ItemType == typeofBlankScroll &&
