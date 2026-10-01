@@ -514,8 +514,13 @@ namespace Server.Items
                     {
                         Item b = typedItems[idx];
 
+                        // Skip it, do not spin on it: this continue used to leave idx
+                        // where it was, so one rejected item hung the server.
                         if (validator != null && !validator(b))
+                        {
+                            ++idx;
                             continue;
+                        }
 
                         int v = grouper(a, b);
 
@@ -648,8 +653,13 @@ namespace Server.Items
                     {
                         Item b = typedItems[idx];
 
+                        // Skip it, do not spin on it: this continue used to leave idx
+                        // where it was, so one rejected item hung the server.
                         if (validator != null && !validator(b))
+                        {
+                            ++idx;
                             continue;
+                        }
 
                         int v = grouper(a, b);
 
