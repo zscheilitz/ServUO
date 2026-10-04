@@ -23,6 +23,8 @@
 	</PropertyGroup>
 	<ItemGroup>
 		<Reference Include="System.Web" />
+		<!-- Scripts/Custom/Pathing/MapImage: radar-style PNGs of routes and grids. -->
+		<Reference Include="System.Drawing" />
 	</ItemGroup>
 	<ItemGroup>
 		<ProjectReference Include="..\Server\Server.csproj" />
