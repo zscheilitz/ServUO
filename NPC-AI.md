@@ -22,6 +22,11 @@ the measurement discipline, `ml/RETRAINING.md` how to make a new policy.
 
 1. Build: `dotnet build ServUO.sln`. `Scripts/Scripts.csproj` gained one
    reference (System.Drawing, for the map renderer).
+   The branch sets `Config/Expansion.cfg` to **T2A**: the policy, the lab's
+   templates and its crafted gear are The Second Age's rules, and under a
+   later era (upstream's default is EJ) the policy fights a game it never saw
+   -- measured: 2 wins in 400 halberd duels under EJ against roughly 230
+   under T2A.
 2. Point the server at a client install if it does not find one:
    `Config/_DEBUG.cfg` with `DataPath.CustomPath=...` and boot with `-debug`
    (`Config/_README.md`). `Data/Binary/Bounds.bin` is not shipped; the boot
@@ -118,7 +123,11 @@ real (three blows or more), 35% end as stand-offs.
   `Patrol1..16`, `Encounter1..32`, `AggroArea`).
 - The policy knows T2A's rules as the shard it was trained on had them;
   a later era changes the game under it (`ml/RETRAINING.md`, "If the rules
-  change").
+  change"). That shard also carries the pre-AoS combat fixes on the fork's
+  `fix/pre-aos-combat` branch (hit points from strength before UOTD, single
+  armour absorption, the anatomy and lumberjack bonuses from their own
+  publishes), which this stack does not include; the duels differ slightly
+  without them.
 - `RlPace` reads SpeedInfo's classic speed table by reflection; a rename
   upstream degrades it silently to the stock stride.
 - Two stubs differ from the shard this came from: bandaging is locked

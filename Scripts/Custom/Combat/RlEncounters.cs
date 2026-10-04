@@ -114,19 +114,27 @@ namespace Server.Custom.Combat
         /// built-in packs' stations and the rangers' round. Stations without
         /// a height take the ground level; one under a roof or in water is
         /// moved to open ground within twelve tiles (PatrolRoute.Resolve).
+        ///
+        /// Walked on 2026-10-04 with `demo check`: Britain's own region covers
+        /// the farms to the west and south (x 1093-1385, y 1538-1907) and
+        /// Blackthorn's the island to the north-east, so the hard camps sit
+        /// north of y 1538 and the lizardmen east of the castle; the first
+        /// draft had put five of them in water, on a mountain top or in a
+        /// guard zone. The ratmen stay on the farms (guards answer for players
+        /// only, and a farm is rat country).
         /// </summary>
         private static readonly string[] m_Defaults =
         {
             "Orc ambush:solo-easy:Orc*3:1440,1480",
             "Wolves at dusk:solo-easy:GreyWolf*2+TimberWolf*2:1230,1520",
             "Ratman raiders:solo-easy:Ratman*3+RatmanArcher:1190,1745",
-            "Lizardman hunt:solo:Lizardman*5:1500,1830",
-            "Warband on the road:solo:Orc*4+OrcishMage+OrcishLord:ally=archer-mid*2+warrior-mid+healer-mid:1420,1450;1440,1420",
-            "Brigands:solo-hard:Brigand*3+EvilMage:1520,1430",
+            "Lizardman hunt:solo:Lizardman*5:1640,1460",
+            "Warband on the road:solo:Orc*4+OrcishMage+OrcishLord:ally=archer-mid*2+warrior-mid+healer-mid:1440,1440;1440,1420",
+            "Brigands:solo-hard:Brigand*3+EvilMage:1300,1400",
             "Giants' quarrel:set-piece:Troll*2+Cyclops:vs=Ettin*2+OgreLord:1250,1450",
-            "Harpies on the ridge:solo-hard:Harpy*4:1200,1570",
+            "Harpies on the ridge:solo-hard:Harpy*4:1175,1500",
             "The lich's dead:party:Lich+SkeletalMage*2+Skeleton*3+Zombie*2:ally=warrior-mid*2+archer-mid+healer-mid:1384,1470;1400,1490",
-            "Daemon's court:party:Daemon+Gargoyle*2+Imp*3:1120,1440",
+            "Daemon's court:party:Daemon+Gargoyle*2+Imp*3:1190,1410",
         };
 
         public static void Configure()
