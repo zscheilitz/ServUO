@@ -2328,6 +2328,13 @@ namespace Server.Mobiles
 				return MoveResult.BadState;
 			}
 
+			// A routine walker driving this creature owns every step it takes, on its own
+			// clock (Custom/Pathing/Gait.cs). Nothing here moves it meanwhile.
+			if (Server.Custom.Pathing.Gait.IsDriving(m_Mobile))
+			{
+				return MoveResult.BadState;
+			}
+
 			if (!CheckMove())
 			{
 				return MoveResult.BadState;
@@ -2641,6 +2648,20 @@ namespace Server.Mobiles
 				return true;
 			}
 
+			// One mover for every creature in the world (Custom/Pathing/Mover.cs): the
+			// plan is consulted BEFORE a step is tried at the goal, and RlPath's wider
+			// z-aware box answers where the core 38-tile search refuses. The code below
+			// does the opposite -- a greedy step first, a path only once that step is
+			// blocked -- which is the back-and-forth beside an obstacle that moving the
+			// castle watch off MoveTo cured. A decline here falls straight through to it.
+			var planned = Server.Custom.Pathing.Mover.Try(m_Mobile, p, run, range, DoMoveImpl);
+
+			if (planned.HasValue)
+			{
+				m_Path = null;
+				return planned.Value;
+			}
+
 			if (m_Path != null && m_Path.Goal == p)
 			{
 				if (m_Path.Follow(run, 1))
@@ -2697,6 +2718,26 @@ namespace Server.Mobiles
 					{
 						var needCloser = (iCurrDist > iWantDistMax);
 						var needFurther = !needCloser;
+
+						// This is the method DoOrderCome and DoOrderFollow use, so it is
+						// the one every pet and every hireling walks on. Same mover, same
+						// reason as MoveTo above.
+						if (needCloser)
+						{
+							var took = Server.Custom.Pathing.Mover.Try(m_Mobile, p, bRun, iWantDistMax, DoMoveImpl);
+
+							if (took.HasValue)
+							{
+								m_Path = null;
+
+								if (took.Value)
+								{
+									return true;
+								}
+
+								continue;
+							}
+						}
 
 						if (needCloser && m_Path != null && m_Path.Goal == p)
 						{
