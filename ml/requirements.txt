@@ -1,0 +1,11 @@
+# The training environment the policies in ml/HISTORY.md were made with
+# (Python 3.12, Windows, CPU-only torch). pip install -r ml/requirements.txt
+# The CPU wheel: pip install torch==2.14.0 --index-url https://download.pytorch.org/whl/cpu
+torch==2.14.0
+stable_baselines3==2.9.0
+sb3_contrib==2.9.0
+gymnasium==1.3.0
+numpy==2.5.3
+pandas==3.0.5
+openpyxl==3.1.5
+cloudpickle==3.1.2
