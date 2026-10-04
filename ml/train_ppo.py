@@ -247,6 +247,8 @@ def main() -> int:
     # for everyone and no clock, which is the duel reward as it was.
     ap.add_argument("--motive-deal", default="")
     ap.add_argument("--time-cost", type=float, default=0.0)
+    ap.add_argument("--lr", type=float, default=3e-4,
+                    help="learning rate (constant); a warm start from a converged policy wants less, 5e-5")
     args = ap.parse_args()
 
     from uoduel.frozen import load_frozen, parse_frozen
@@ -272,7 +274,7 @@ def main() -> int:
         env,
         n_steps=args.n_steps,
         batch_size=env.num_envs * args.n_steps // 4,
-        learning_rate=3e-4,
+        learning_rate=args.lr,
         ent_coef=args.ent_coef,
         gamma=args.gamma,
         seed=args.seed,
