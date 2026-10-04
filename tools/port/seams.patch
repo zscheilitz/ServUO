@@ -1,0 +1,573 @@
+--- a/Scripts/Custom/Pathing/PathLab.cs
++++ b/Scripts/Custom/Pathing/PathLab.cs
+@@ -5,7 +5,6 @@
+ using System.Linq;
+ 
+ using Server.Commands;
+-using Server.Custom.Routines;
+ using Server.Mobiles;
+ 
+ namespace Server.Custom.Pathing
+@@ -317,14 +316,6 @@
+                         Hpa(arg, reply);
+                         break;
+ 
+-                    case "stuck":
+-                        Stuck(arg, reply);
+-                        break;
+-
+-                    case "penned":
+-                        PennedReport(arg, reply);
+-                        break;
+-
+                     case "planner":
+                         reply(arg.Length > 1
+                             ? JourneyPlanners.Select(arg[1])
+@@ -358,21 +349,6 @@
+                             break;
+                         }
+ 
+-                    // guards -- the castle watch, one line each, from the control channel.
+-                    case "guards":
+-                        {
+-                            var n = 0;
+-
+-                            foreach (var g in Server.Custom.Castles.CastleWatch.Guards)
+-                            {
+-                                reply("  " + g.Report());
+-                                n++;
+-                            }
+-
+-                            reply(String.Format("  {0} guard(s)", n));
+-                            break;
+-                        }
+-
+                     case "stop":
+                         foreach (var t in m_Trips.ToArray())
+                         {
+@@ -416,7 +392,7 @@
+ 
+                     default:
+                         reply("! usage: places | net [build|image] | grid [build|image|at x y] | hpa [build|image|at x y|map <p> [r]|route a b|trek a b [laps]] | " +
+-                              "planner [road|hpa] | gait [lead n|floor ms|match on|off] | guards | stuck [radius] | route <a> <b> | trek <a> <b> [laps] | map <x,y|place> [radius] | " +
++                              "planner [road|hpa] | gait [lead n|floor ms|match on|off] | route <a> <b> | trek <a> <b> [laps] | map <x,y|place> [radius] | " +
+                               "road <a> <b> | plan <a> <b> | go <a> <b> [laps] | status | stop");
+                         break;
+                 }
+@@ -1422,290 +1398,6 @@
+             }
+         }
+ 
+-        // -- the stuck: every routine NPC the movement system is failing, on a map ---------
+-
+-        /// <summary>
+-        /// `routine stuck` as pictures: one overview of the town with every stuck NPC
+-        /// joined to where it is trying to get, and a close-up of each with the planner's
+-        /// own view of the ground drawn under it. A shortfall of two tiles and one of a
+-        /// hundred and fifty look identical in a list and are different problems on a map.
+-        /// </summary>
+-        private static void Stuck(string[] arg, Action<string> reply)
+-        {
+-            var map = Map.Felucca;
+-            var radius = 22;
+-
+-            if (arg.Length > 1)
+-            {
+-                Int32.TryParse(arg[1], out radius);
+-            }
+-
+-            radius = Math.Max(8, Math.Min(60, radius));
+-
+-            var rows = RoutineRegistry.Routines
+-                .Where(r => r.Npc != null && !r.Npc.Deleted && r.Npc.Map == map && r.Failures > 0)
+-                .OrderByDescending(r => r.Failures)
+-                .Take(40)
+-                .ToList();
+-
+-            reply(String.Format("  {0} stuck routine(s) on {1}", rows.Count, map));
+-
+-            if (rows.Count == 0)
+-            {
+-                return;
+-            }
+-
+-            var hpa = HpaGrid.Get(map);
+-            var walkGrid = WalkGrid.Get(map);
+-            var net = RoadNetwork.Get(map);
+-
+-            int x1 = Int32.MaxValue, y1 = Int32.MaxValue, x2 = Int32.MinValue, y2 = Int32.MinValue;
+-
+-            foreach (var r in rows)
+-            {
+-                foreach (var p in new[] { r.Npc.Location, Target(r) })
+-                {
+-                    x1 = Math.Min(x1, p.X);
+-                    y1 = Math.Min(y1, p.Y);
+-                    x2 = Math.Max(x2, p.X);
+-                    y2 = Math.Max(y2, p.Y);
+-                }
+-            }
+-
+-            using (var img = MapImage.Area(map, x1 - 30, y1 - 30, x2 + 31, y2 + 31, 1600))
+-            {
+-                if (net != null)
+-                {
+-                    DrawNetwork(img, net, false);
+-                }
+-
+-                foreach (var r in rows)
+-                {
+-                    var target = Target(r);
+-
+-                    img.Segment(r.Npc.Location, target, System.Drawing.Color.FromArgb(200, 255, 230, 60), 1.5f);
+-                    img.Mark(target, System.Drawing.Color.Cyan, null);
+-                }
+-
+-                foreach (var r in rows)
+-                {
+-                    img.Mark(r.Npc.Location, System.Drawing.Color.Red, r.Npc.Name);
+-                }
+-
+-                img.Note(String.Format("{0} stuck routine(s): red where they stand, cyan where they are trying to get", rows.Count));
+-                img.Note("default planner: " + JourneyPlanners.Default.Name);
+-
+-                reply("map: " + img.Save("stuck-overview"));
+-            }
+-
+-            foreach (var r in rows)
+-            {
+-                var npc = r.Npc;
+-                var target = Target(r);
+-                var gap = npc.GetDistanceToSqrt(target);
+-
+-                reply(String.Format("  {0,-12} {1,-18} {2,-6} at ({3},{4},{5}) -> ({6},{7}) {8:F0} tiles | fails={9} | {10} | {11}",
+-                    Trim(npc.Name, 12), Trim(npc.GetType().Name, 18),
+-                    r.HasBlock ? r.CurrentKind.ToString() : "-",
+-                    npc.X, npc.Y, npc.Z, target.X, target.Y, gap, r.Failures,
+-                    r.Current == null ? "idle" : Trim(r.Current.Label, 30),
+-                    r.LastFailure ?? "-"));
+-
+-                using (var img = MapImage.Around(map, npc.Location, radius, 10))
+-                {
+-                    if (hpa != null)
+-                    {
+-                        DrawHpa(img, hpa);
+-                    }
+-                    else if (walkGrid != null)
+-                    {
+-                        DrawGrid(img, walkGrid);
+-                    }
+-
+-                    if (net != null)
+-                    {
+-                        DrawNetwork(img, net, false);
+-                    }
+-
+-                    if (img.Contains(target.X, target.Y, 0))
+-                    {
+-                        img.Segment(npc.Location, target, System.Drawing.Color.FromArgb(200, 255, 230, 60), 2f);
+-                        img.Mark(target, System.Drawing.Color.Cyan, "goal");
+-                    }
+-                    else
+-                    {
+-                        // Off the picture: an arrow's worth of line toward it.
+-                        var dx = target.X - npc.X;
+-                        var dy = target.Y - npc.Y;
+-                        var len = Math.Max(1.0, Math.Sqrt((dx * dx) + (dy * dy)));
+-                        var edge = new Point3D(npc.X + (int)(dx * radius * 0.8 / len), npc.Y + (int)(dy * radius * 0.8 / len), npc.Z);
+-
+-                        img.Segment(npc.Location, edge, System.Drawing.Color.FromArgb(200, 255, 230, 60), 2f);
+-                        img.Mark(edge, System.Drawing.Color.Cyan, String.Format("goal {0:F0} tiles", gap));
+-                    }
+-
+-                    if (npc.Home != npc.Location && (npc.Home.X != target.X || npc.Home.Y != target.Y) &&
+-                        img.Contains(npc.Home.X, npc.Home.Y, 0))
+-                    {
+-                        img.Mark(npc.Home, System.Drawing.Color.Magenta, "next hop");
+-                    }
+-
+-                    img.Mark(npc.Location, System.Drawing.Color.White, npc.Name);
+-
+-                    img.Note(String.Format("{0} the {1} ({2}) at {3}, goal {4} {5:F0} tiles away; {6} walk failure(s)",
+-                        npc.Name, npc.GetType().Name, r.Current == null ? "idle" : r.Current.Label, npc.Location, target, gap, r.Failures));
+-                    img.Note("last: " + (r.LastFailure ?? "-"));
+-
+-                    if (!String.IsNullOrEmpty(r.WalkNote))
+-                    {
+-                        img.Note(r.WalkNote);
+-                    }
+-
+-                    if (!String.IsNullOrEmpty(r.WalkSaid))
+-                    {
+-                        img.Note(r.WalkSaid);
+-                    }
+-
+-                    if (hpa != null)
+-                    {
+-                        var i = hpa.InArea(npc.X, npc.Y) ? hpa.TileIndex(npc.X, npc.Y) : -1;
+-
+-                        img.Note(i < 0 || !hpa.Owned(i)
+-                            ? "HPA*: the tile it stands on is unowned"
+-                            : String.Format("HPA*: stands on an owned tile at z {0}{1}, steps {2}", hpa.Z(i),
+-                                hpa.IsRoad(i) ? " (road)" : hpa.IsRough(i) ? " (rough)" : "", hpa.DescribeSteps(i)));
+-                        img.Note("grey: clusters; white bars: portals (gold on road, orange one-way); lattice: legal steps");
+-                    }
+-
+-                    reply("    map: " + img.Save(String.Format("stuck-{0}-{1}_{2}", npc.Name, npc.X, npc.Y)));
+-                }
+-            }
+-        }
+-
+-        /// <summary>Where a routine is trying to get: the venue it holds when out, else its post.</summary>
+-        private static Point3D Target(Routine r)
+-        {
+-            var venue = VenueRegistry.Holding(r.Npc);
+-
+-            if (venue != null && r.HasBlock && r.CurrentKind == BlockKind.Social)
+-            {
+-                return venue.Centre;
+-            }
+-
+-            return r.Workplace;
+-        }
+-
+-        /// <summary>
+-        /// walk penned [free]: every routine whose tile shares no piece of the map with
+-        /// the tile it is trying to reach (Penned.cs), with an overview and a close-up
+-        /// each; "free" moves them to their targets.
+-        /// </summary>
+-        private static void PennedReport(string[] arg, Action<string> reply)
+-        {
+-            var map = Map.Felucca;
+-
+-            if (HpaGrid.Get(map) == null)
+-            {
+-                reply("no HPA* grid for " + map + " -- run: hpa build");
+-                return;
+-            }
+-
+-            // walk penned <name>: the check's working for one routine.
+-            if (arg.Length > 1 && arg[1].ToLowerInvariant() != "free")
+-            {
+-                var who = RoutineRegistry.Routines.FirstOrDefault(r => r.Npc != null && Insensitive.Equals(r.Npc.Name, arg[1]));
+-
+-                if (who == null)
+-                {
+-                    reply("no routine called " + arg[1]);
+-                    return;
+-                }
+-
+-                foreach (var line in Penned.Explain(HpaGrid.Get(map), who))
+-                {
+-                    reply("  " + line);
+-                }
+-
+-                return;
+-            }
+-
+-            var found = Penned.Sweep(map);
+-            var free = arg.Length > 1 && arg[1].ToLowerInvariant() == "free";
+-
+-            reply(String.Format("  {0} penned routine(s) on {1}, of {2} checked", found.Count, map, RoutineRegistry.Count));
+-
+-            if (found.Count == 0)
+-            {
+-                return;
+-            }
+-
+-            int x1 = Int32.MaxValue, y1 = Int32.MaxValue, x2 = Int32.MinValue, y2 = Int32.MinValue;
+-
+-            foreach (var f in found)
+-            {
+-                foreach (var p in new[] { f.Npc.Location, f.Target })
+-                {
+-                    x1 = Math.Min(x1, p.X);
+-                    y1 = Math.Min(y1, p.Y);
+-                    x2 = Math.Max(x2, p.X);
+-                    y2 = Math.Max(y2, p.Y);
+-                }
+-            }
+-
+-            using (var img = MapImage.Area(map, x1 - 30, y1 - 30, x2 + 31, y2 + 31, 1600))
+-            {
+-                foreach (var f in found)
+-                {
+-                    img.Segment(f.Npc.Location, f.Target, System.Drawing.Color.FromArgb(200, 255, 230, 60), 1.5f);
+-                    img.Mark(f.Target, System.Drawing.Color.Cyan, null);
+-                }
+-
+-                foreach (var f in found)
+-                {
+-                    img.Mark(f.Npc.Location, System.Drawing.Color.Red, f.Npc.Name);
+-                }
+-
+-                img.Note(String.Format("{0} penned routine(s): red where they stand, cyan where they are trying to get", found.Count));
+-                reply("map: " + img.Save("penned-overview"));
+-            }
+-
+-            var closeups = 0;
+-
+-            foreach (var f in found)
+-            {
+-                reply("  " + f.Describe());
+-
+-                if (closeups++ < 12)
+-                {
+-                    var npc = f.Npc;
+-
+-                    using (var img = MapImage.Area(map, npc.X - 24, npc.Y - 24, npc.X + 25, npc.Y + 25, 500))
+-                    {
+-                        img.Mark(npc.Location, System.Drawing.Color.Red, npc.Name);
+-                        img.Mark(f.Target, System.Drawing.Color.Cyan, "target");
+-                        img.Mark(f.Routine.Workplace, System.Drawing.Color.Orange, "home");
+-                        img.Note(String.Format("{0}: {1}", npc.Name, f.Why));
+-                        reply("    map: " + img.Save(String.Format("penned-{0}-{1}_{2}", npc.Name, npc.X, npc.Y)));
+-                    }
+-                }
+-
+-                if (free)
+-                {
+-                    reply("    " + Penned.Free(f));
+-                }
+-            }
+-        }
+-
+-        private static string Trim(string s, int n)
+-        {
+-            if (String.IsNullOrEmpty(s))
+-            {
+-                return "?";
+-            }
+-
+-            return s.Length <= n ? s : s.Substring(0, n);
+-        }
+-
+         // -- the HPA* grid ---------------------------------------------------------------
+ 
+         private static void Hpa(string[] arg, Action<string> reply)
+@@ -1773,12 +1465,6 @@
+                 return;
+             }
+ 
+-            if (sub == "prewarm")
+-            {
+-                reply(CommutePrewarm.Run());
+-                return;
+-            }
+-
+             if (sub == "memory")
+             {
+                 var g = HpaGrid.Get(map);
+--- a/Scripts/Custom/Pathing/Gait.cs
++++ b/Scripts/Custom/Pathing/Gait.cs
+@@ -192,7 +192,7 @@
+             var delay = Math.Max(MinStepMs, (int)(SpeedInfo.TransformMoveDelay(m_Mobile, m_Mobile.CurrentSpeed) * 1000));
+             var mounted = m_Mobile.Mounted || m_Mobile.Flying;
+ 
+-            running = mounted ? delay < Mobile.WalkMount : delay < Server.Custom.Movement.Speeds.RunAnimationThreshold;
++            running = mounted ? delay < Mobile.WalkMount : delay < Mobile.WalkFoot;
+ 
+             if (Mode == GaitMode.Walk)
+             {
+--- a/Scripts/Custom/Combat/LabControl.cs
++++ b/Scripts/Custom/Combat/LabControl.cs
+@@ -4,7 +4,6 @@
+ using System.IO;
+ using System.Linq;
+ 
+-using Server.Custom.MobAI;
+ using Server.Mobiles;
+ 
+ namespace Server.Custom.Combat
+@@ -155,9 +154,6 @@
+                             "arenas {0} ({1} busy), running {2}, pending {3}, results {4}, batch '{5}'",
+                             ArenaPool.SiteCount, ArenaPool.InUseCount, CombatLab.Active.Count,
+                             CombatLab.PendingCount, CombatLab.ResultCount, CombatLab.BatchName ?? "-"));
+-                        Reply(String.Format("mobai chase={0} giveup={1} floor={2} pursuers={3}",
+-                            Pursuit.ChaseEnabled, Pursuit.GiveUpEnabled, Pursuit.ChaseFloorDelay,
+-                            Pursuit.PursuerCount));
+                         Reply(FastClock.Status());
+                         break;
+ 
+@@ -205,11 +201,6 @@
+                         Server.Custom.Pathing.PathLab.Execute(arg.Skip(1).ToArray(), Reply);
+                         break;
+ 
+-                    // Bank-box stacking for docs/45-banking.md phase 2.
+-                    case "stack":
+-                        Server.Custom.Banking.StackLab.Execute(arg.Skip(1).ToArray(), Reply);
+-                        break;
+-
+                     case "gear":
+                         GearCheck(arg);
+                         break;
+@@ -224,96 +215,6 @@
+                         Reply(String.Format("save finished: strategy {0}", SaveStrategy.Acquire().Name));
+                         break;
+ 
+-                    // Read-only probe of the NPC routine system. Lives here because
+-                    // the control channel is the only way to inspect the town with
+-                    // nobody standing in it -- and a visible observer changes what
+-                    // the town does.
+-                    case "routine":
+-                        Server.Custom.Routines.RoutineProbe.Run(arg, Reply);
+-                        break;
+-
+-                    // The castle. Read-only, and here because a watch is the one kind
+-                    // of work that a staff body cannot be sent to inspect without
+-                    // changing it -- a guard refuses to recover a stranded post in
+-                    // front of anybody holding a connection.
+-                    case "castle":
+-                        Server.Custom.Castles.CastleProbe.Run(arg, Reply);
+-                        break;
+-
+-                    // The premises layer. Read-only, and here for a reason the other
+-                    // probes only half share: the faults this one catches are things
+-                    // being DRAWN that should not be, and the staff body you would use
+-                    // to look is itself a client that sees hidden items.
+-                    case "premises":
+-                        Server.Custom.Premises.PremisesProbe.Run(arg, Reply);
+-                        break;
+-
+-                    // Read-only twin of [god. God mode puts a blessed body in the world
+-                    // and pulls hundreds of entities a tick, so the one thing it cannot
+-                    // answer is what the shard looks like when nobody is looking.
+-                    case "god":
+-                        Server.Custom.GodMode.GodProbe.Run(arg, Reply);
+-                        break;
+-
+-                    // Whether the world outside the observed sector is ticking at all.
+-                    // The measurement that decides whether the shard can afford to keep
+-                    // every sector awake; see Config/LiveWorld.cfg.
+-                    case "live":
+-                        {
+-                            var liveVerb = arg.Length > 1 ? arg[1].ToLowerInvariant() : "measure";
+-
+-                            if (liveVerb == "on")
+-                            {
+-                                Server.Custom.LiveWorld.LiveSectors.Apply(null);
+-                            }
+-                            else if (liveVerb == "off")
+-                            {
+-                                Server.Custom.LiveWorld.LiveSectors.Revoke(null);
+-                            }
+-                            else if (liveVerb == "sweep")
+-                            {
+-                                Server.Custom.LiveWorld.LiveSectors.Sweep();
+-                            }
+-
+-                            foreach (var liveLine in Server.Custom.LiveWorld.LiveSectors.Measure())
+-                            {
+-                                Reply(liveLine);
+-                            }
+-                        }
+-                        break;
+-
+-                    // The NPC economy. Not read-only, unlike the routine probe: a
+-                    // thousand-day stability run cannot be asked for from a client
+-                    // without taking a thousand days.
+-                    case "econ":
+-                        Server.Custom.Economy.EconProbe.Run(arg, Reply);
+-                        break;
+-
+-                    // The spawner poster. Read-only, and the drawing runs on its own
+-                    // thread, so the reply with the path arrives a minute after the
+-                    // reply that acknowledged the command.
+-                    case "atlas":
+-                        Server.Custom.Atlas.SpawnerAtlas.Execute(arg.Skip(1).ToArray(), Reply);
+-                        break;
+-
+-                    // The spawn-ecology planner. Read-only: it writes a plan file and
+-                    // never touches the world.
+-                    case "ecology":
+-                        Server.Custom.Atlas.SpawnEcology.Execute(arg.Skip(1).ToArray(), Reply);
+-                        break;
+-
+-                    // Duplicate-spawner cleanup. Lists by default; only the literal
+-                    // word "purge" deletes anything.
+-                    case "dupes":
+-                        Server.Custom.Routines.SpawnerDupes.Run(arg, Reply);
+-                        break;
+-
+-                    // The era gates. "era places" and "era sweep" are read-only;
+-                    // only "era sweep purge" deletes, and a load needs a path.
+-                    case "era":
+-                        Server.Commands.XmlLoadEra.Execute(arg.Skip(1).ToArray(), Reply);
+-                        break;
+-
+                     case "quit":
+                         Reply("shutting down");
+                         Core.Kill(false);
+@@ -686,38 +587,6 @@
+ 
+             switch (key)
+             {
+-                case "chase":
+-                    Pursuit.ChaseEnabled = Truthy(val);
+-                    if (!Pursuit.ChaseEnabled) Pursuit.Reset();
+-                    break;
+-
+-                case "giveup":
+-                    Pursuit.GiveUpEnabled = Truthy(val);
+-                    break;
+-
+-                case "giveupheals":
+-                    Pursuit.GiveUpHeals = Truthy(val);
+-                    break;
+-
+-                case "floor":
+-                    Pursuit.ChaseFloorDelay = Dbl(val);
+-                    Pursuit.Reset();
+-                    break;
+-
+-                case "grace":
+-                    Pursuit.GraceSeconds = Dbl(val);
+-                    Pursuit.Reset();
+-                    break;
+-
+-                case "ramp":
+-                    Pursuit.RampSeconds = Dbl(val);
+-                    Pursuit.Reset();
+-                    break;
+-
+-                case "giveupseconds":
+-                    Pursuit.GiveUpSeconds = Dbl(val);
+-                    break;
+-
+                 case "concurrency":
+                     CombatLab.Concurrency = Int32.Parse(val);
+                     break;
+--- a/Scripts/Custom/Combat/LabTemplate.cs
++++ b/Scripts/Custom/Combat/LabTemplate.cs
+@@ -551,31 +551,6 @@
+                 }
+ 
+                 pack.DropItem(new BagOfAllReagents(Reagents > 0 ? Reagents : 100));
+-
+-                // Gems, because the eighth circle now takes one per cast. Every
+-                // type, so the table in GemReagents can be re-cut without this
+-                // needing to know which spell wants which stone.
+-                // Ten of each, not a reagent-sized pile.
+-                //
+-                // Nine gem types at the reagent count put forty stones on a
+-                // twenty-five strength mage and pushed gm-mage to 154 stones
+-                // against a 127 cap, which the template validator rejects
+-                // outright -- so every gm-mage trial faulted and the whole
+-                // template vanished from the results. Ten each is about ten
+-                // stones and still more eighth-circle casts than a duel can pay
+-                // the mana for.
+-                int gems = Gems > 0 ? Gems : 10;
+-
+-                foreach (var def in Server.Custom.Magic.GemReagents.Gems)
+-                {
+-                    var gem = Activator.CreateInstance(def.Type) as Item;
+-
+-                    if (gem != null)
+-                    {
+-                        gem.Amount = gems;
+-                        pack.DropItem(gem);
+-                    }
+-                }
+             }
+ 
+             if (Skills.ContainsKey(SkillName.Musicianship))

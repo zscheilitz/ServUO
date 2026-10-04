@@ -202,7 +202,10 @@ namespace Server.Custom.Combat
                 spec.Tier = "solo";
             }
 
-            var key = "demo:" + spec.Name;
+            // A pack name with no colon in it: RlPacks.Parse splits its line on
+            // colons (name:members:stations), so the first draft, "demo:<name>",
+            // read as a pack called demo whose members were the encounter.
+            var key = "demo " + spec.Name;
             var stations = part[part.Length - 1].Split(new[] { ';' }, StringSplitOptions.RemoveEmptyEntries).Select(s => s.Trim()).ToList();
             string second = part.Length == 5 ? part[3].Trim() : null;
 
@@ -237,7 +240,7 @@ namespace Server.Custom.Combat
                     return null;
                 }
 
-                var half = Half(key + (ally ? ":allies" : ":b"), second.Substring(second.IndexOf('=') + 1), secondStations);
+                var half = Half(key + (ally ? " allies" : " foes"), second.Substring(second.IndexOf('=') + 1), secondStations);
 
                 if (half == null)
                 {
@@ -375,7 +378,7 @@ namespace Server.Custom.Combat
                 if (!marked)
                 {
                     var adv = m as Adventurer;
-                    marked = adv != null && adv.Pack != null && adv.Pack.StartsWith("demo:", StringComparison.OrdinalIgnoreCase);
+                    marked = adv != null && adv.Pack != null && adv.Pack.StartsWith("demo ", StringComparison.OrdinalIgnoreCase);
                 }
 
                 if (marked)
