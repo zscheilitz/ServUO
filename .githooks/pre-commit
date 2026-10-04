@@ -1,0 +1,19 @@
+#!/bin/sh
+# Guard: keep EA-derived artifacts out of git history.
+# See .gitignore for the rationale.
+PATTERN='\.(mul|uop|idx)$|cliloc|\.MapPoints$|Data/Binary/Bounds\.bin|^\.vs/|^bin/roslyn/'
+BAD=$(git diff --cached --name-only | grep -Ei "$PATTERN")
+if [ -n "$BAD" ]; then
+	echo "=============================================================="
+	echo " COMMIT BLOCKED: EA-derived artifact(s) staged"
+	echo "=============================================================="
+	echo "$BAD" | sed 's/^/  /'
+	echo ""
+	echo "These are derived from the client data and are kept out of"
+	echo "this tree for copyright hygiene. Bounds.bin belongs on disk but"
+	echo "never in git -- regenerate it in-game with [GenBounds."
+	echo ""
+	echo "Unstage:  git restore --staged <path>"
+	echo "Override: git commit --no-verify   (be certain)"
+	exit 1
+fi

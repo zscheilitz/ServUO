@@ -1,0 +1,14 @@
+#!/bin/sh
+# A successful merge does NOT run pre-commit, so upstream ServUO merges can
+# silently restore purged files. This catches that case after the fact.
+PATTERN='\.(mul|uop|idx)$|cliloc|\.MapPoints$|Data/Binary/Bounds\.bin|^\.vs/|^bin/roslyn/'
+BAD=$(git ls-files | grep -Ei "$PATTERN")
+if [ -n "$BAD" ]; then
+	echo "=============================================================="
+	echo " WARNING: merge reintroduced purged EA-derived file(s)"
+	echo "=============================================================="
+	echo "$BAD" | sed 's/^/  /'
+	echo ""
+	echo "Untrack before pushing anywhere public:"
+	echo "  git rm --cached <path>   (keep Bounds.bin on disk!)"
+fi
