@@ -1,0 +1,78 @@
+# Why do soft mages lose?
+#
+# gm-mage and gm-medmage lose 85-100 percent to every rebuilt warrior. Three
+# candidate causes, separated by this batch rather than argued about:
+#
+#   1. The cast never finishes. Casting freezes the caster (Spell.BlocksMovement)
+#      and any damage disturbs it, so a warrior at equal run speed closes nine
+#      tiles during one 1.75 second energy bolt. spells_disturbed counts it.
+#
+#   2. The mana economy cannot out-damage the healing sheet. At T2A a 100 Int,
+#      GM Meditation mage regenerates about one mana a second, so sustained
+#      damage is capped near 1.5 per second whatever the tactic does.
+#      foetactic=duel-sit removes cause 1 entirely: the warrior heals and never
+#      engages, so whatever the mage still cannot kill is the economy.
+#
+#   3. The tactic is the wrong one. duel-mage never casts Paralyze -- 27 seconds
+#      at GM on this ruleset, not the zero it was under AoS rules -- and it picks
+#      flamestrike, 34 damage for 40 mana, over energy bolt, 30 for 20.
+#      duel-mage-eb and duel-mage-para test those.
+#
+# The mage is always side A, so every per-trial column is the mage's own.
+
+defaults repeat=40 timeout=300 start=9
+
+trial group=mages template=gm-mage tactic=duel-mage foe=@gm-macer
+trial group=mages template=gm-mage tactic=duel-mage foe=@gm-macer foetactic=duel-sit
+trial group=mages template=gm-mage tactic=duel-mage foe=@gm-halberd
+trial group=mages template=gm-mage tactic=duel-mage foe=@gm-halberd foetactic=duel-sit
+trial group=mages template=gm-mage tactic=duel-mage foe=@gm-poisoner
+trial group=mages template=gm-mage tactic=duel-mage foe=@gm-poisoner foetactic=duel-sit
+trial group=mages template=gm-mage tactic=duel-mage foe=@gm-katana
+trial group=mages template=gm-mage tactic=duel-mage foe=@gm-katana foetactic=duel-sit
+trial group=mages template=gm-mage tactic=duel-mage foe=@gm-turtle
+trial group=mages template=gm-mage tactic=duel-mage-eb foe=@gm-macer
+trial group=mages template=gm-mage tactic=duel-mage-eb foe=@gm-macer foetactic=duel-sit
+trial group=mages template=gm-mage tactic=duel-mage-eb foe=@gm-halberd
+trial group=mages template=gm-mage tactic=duel-mage-eb foe=@gm-halberd foetactic=duel-sit
+trial group=mages template=gm-mage tactic=duel-mage-eb foe=@gm-poisoner
+trial group=mages template=gm-mage tactic=duel-mage-eb foe=@gm-poisoner foetactic=duel-sit
+trial group=mages template=gm-mage tactic=duel-mage-eb foe=@gm-katana
+trial group=mages template=gm-mage tactic=duel-mage-eb foe=@gm-katana foetactic=duel-sit
+trial group=mages template=gm-mage tactic=duel-mage-eb foe=@gm-turtle
+trial group=mages template=gm-mage tactic=duel-mage-para foe=@gm-macer
+trial group=mages template=gm-mage tactic=duel-mage-para foe=@gm-macer foetactic=duel-sit
+trial group=mages template=gm-mage tactic=duel-mage-para foe=@gm-halberd
+trial group=mages template=gm-mage tactic=duel-mage-para foe=@gm-halberd foetactic=duel-sit
+trial group=mages template=gm-mage tactic=duel-mage-para foe=@gm-poisoner
+trial group=mages template=gm-mage tactic=duel-mage-para foe=@gm-poisoner foetactic=duel-sit
+trial group=mages template=gm-mage tactic=duel-mage-para foe=@gm-katana
+trial group=mages template=gm-mage tactic=duel-mage-para foe=@gm-katana foetactic=duel-sit
+trial group=mages template=gm-mage tactic=duel-mage-para foe=@gm-turtle
+trial group=mages template=gm-medmage tactic=duel-mage foe=@gm-macer
+trial group=mages template=gm-medmage tactic=duel-mage foe=@gm-macer foetactic=duel-sit
+trial group=mages template=gm-medmage tactic=duel-mage foe=@gm-halberd
+trial group=mages template=gm-medmage tactic=duel-mage foe=@gm-halberd foetactic=duel-sit
+trial group=mages template=gm-medmage tactic=duel-mage foe=@gm-poisoner
+trial group=mages template=gm-medmage tactic=duel-mage foe=@gm-poisoner foetactic=duel-sit
+trial group=mages template=gm-medmage tactic=duel-mage foe=@gm-katana
+trial group=mages template=gm-medmage tactic=duel-mage foe=@gm-katana foetactic=duel-sit
+trial group=mages template=gm-medmage tactic=duel-mage foe=@gm-turtle
+trial group=mages template=gm-medmage tactic=duel-mage-eb foe=@gm-macer
+trial group=mages template=gm-medmage tactic=duel-mage-eb foe=@gm-macer foetactic=duel-sit
+trial group=mages template=gm-medmage tactic=duel-mage-eb foe=@gm-halberd
+trial group=mages template=gm-medmage tactic=duel-mage-eb foe=@gm-halberd foetactic=duel-sit
+trial group=mages template=gm-medmage tactic=duel-mage-eb foe=@gm-poisoner
+trial group=mages template=gm-medmage tactic=duel-mage-eb foe=@gm-poisoner foetactic=duel-sit
+trial group=mages template=gm-medmage tactic=duel-mage-eb foe=@gm-katana
+trial group=mages template=gm-medmage tactic=duel-mage-eb foe=@gm-katana foetactic=duel-sit
+trial group=mages template=gm-medmage tactic=duel-mage-eb foe=@gm-turtle
+trial group=mages template=gm-medmage tactic=duel-mage-para foe=@gm-macer
+trial group=mages template=gm-medmage tactic=duel-mage-para foe=@gm-macer foetactic=duel-sit
+trial group=mages template=gm-medmage tactic=duel-mage-para foe=@gm-halberd
+trial group=mages template=gm-medmage tactic=duel-mage-para foe=@gm-halberd foetactic=duel-sit
+trial group=mages template=gm-medmage tactic=duel-mage-para foe=@gm-poisoner
+trial group=mages template=gm-medmage tactic=duel-mage-para foe=@gm-poisoner foetactic=duel-sit
+trial group=mages template=gm-medmage tactic=duel-mage-para foe=@gm-katana
+trial group=mages template=gm-medmage tactic=duel-mage-para foe=@gm-katana foetactic=duel-sit
+trial group=mages template=gm-medmage tactic=duel-mage-para foe=@gm-turtle

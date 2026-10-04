@@ -1,0 +1,5 @@
+# Kiting under a speed change. Same cells, run once per RunFoot value.
+defaults repeat=5 timeout=240 start=9
+matrix group=kite  template=archer tactic=kite       foe=Troll,Cyclops,OgreLord
+matrix group=stand template=archer tactic=standfight foe=Troll,Cyclops,OgreLord
+matrix group=flee  template=melee  tactic=flee       foe=Troll,Cyclops,OgreLord

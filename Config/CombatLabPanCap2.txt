@@ -1,0 +1,21 @@
+# Pan-skill cap feasibility, part two: the two gaps part one left.
+#
+# UO-Blackrock docs/03-skill-budget.md; part one is Config/CombatLabPanCap.txt.
+#
+# 1. Pets. A tamer is where a growing budget could fire in a single fight, since
+#    a pet already fields points nobody paid for. gm-tamer is the two-year row and
+#    yr4-tamer the four-year one, both with a dragon.
+# 2. The melee noob. Part one had six katana noobs failing against plate under
+#    every creation rule. noob-halberd tests whether that is the weapon: a halberd
+#    keeps about two thirds of its damage against plate, a katana about a quarter.
+
+defaults repeat=20 timeout=150 start=9
+
+# -- what four years buys a tamer, one on one -----------------------------------
+trial group=age template=yr4-tamer foe=@gm-tamer pet=Dragon foepet=Dragon repeat=50
+
+# -- mage gangs against a tamer ---------------------------------------------------
+matrix group=gang template=noob-mage,sq-noob-mage tactic=default foe=@gm-tamer,@yr4-tamer foepet=Dragon acount=2,3,4,6
+
+# -- is the melee failure the weapon ---------------------------------------------
+matrix group=weapon template=noob-halberd tactic=default foe=@gm-poisoner,@gm-macer acount=3,4,6

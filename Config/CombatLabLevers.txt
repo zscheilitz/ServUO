@@ -1,0 +1,48 @@
+# Two balance levers aimed at the soft mage, and at everyone else out of plate.
+#
+# Run this file THREE times, rebooting the shard between runs with a different
+# switch set. Both levers are config-gated and default off, so the flag state is
+# a property of the shard boot, not of the batch:
+#
+#   1. both off                     the matched control
+#   2. Magic.FocusedMeditation      lever C: a trance that survives the step
+#   3. Movement.ArmourFatigue       lever A: armour costs stamina to move in
+#
+# A fresh control is run rather than reading against the old class table, because
+# the harness has moved underneath it: draws are tracked, the tank mage re-arms,
+# and the breakdown instrumentation did not exist when those rows were measured.
+#
+# -- why these two ----------------------------------------------------------
+#
+# Neither lever touches spell damage, which is deliberate. The mage does not lose
+# for want of damage: the rotation that dealt the most of any measured
+# (duel-mage-quake, 62.0 a fight) won none of 230. Damage levers also feed the
+# tank mage, which is already second in the class table at 0.821, so anything
+# routed through the spell book fails the brief.
+#
+# Both of these route through something a tank mage does not have. Lever C is
+# worth double to a leather mage and exactly nothing to plate, because the
+# regeneration clamp already pins an armoured wearer at the ceiling whether it
+# meditates or not. Lever A charges the suit rather than the spell.
+#
+# -- what to read -----------------------------------------------------------
+#
+# Lever C: win rate is the headline, but check mana first. If duel-mage-focus
+# does not show more spells cast per fight than duel-mage-legacy, the trance is
+# not surviving and the rest of the row means nothing.
+#
+# Lever A: the archer rows are the point as much as the mage rows. Archery is
+# "a tool for fighting things slower than you" on a shard where nothing is
+# slower than you, so if this lever works at all it should show up there first
+# and largest. Watch mean_distance and stam_low.
+#
+# duel-mage-focus is also worth reading in run 1, where the rule is OFF: there it
+# is strictly a worse legacy rotation, spending a tick asking for a trance the
+# next step breaks. That difference is the cost of the ask.
+#
+# 2 templates x 2 tactics x 6 foes x 20 = 480, plus 2 archers x 6 x 20 = 240.
+# 720 duels a run, 2160 across the three.
+
+defaults repeat=20 timeout=600 start=9
+matrix template=gm-mage,gm-medmage tactic=duel-mage-legacy,duel-mage-focus foe=@gm-macer,@gm-halberd,@gm-poisoner,@gm-katana,@gm-tankmage,@gm-axe
+matrix template=gm-archer,gm-bowman tactic=duel-archer foe=@gm-macer,@gm-halberd,@gm-poisoner,@gm-katana,@gm-tankmage,@gm-axe

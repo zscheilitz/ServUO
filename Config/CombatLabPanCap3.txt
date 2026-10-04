@@ -1,0 +1,19 @@
+# Pan-skill cap feasibility, part three: front-loaded growth.
+#
+# UO-Blackrock docs/03-skill-budget.md. Growth becomes 300 + 800(1 - 2^-t), which
+# is 400 units in year one and 200 in year two, floored at 100 a year from about
+# 2.5 years on. The budget then outruns the per-skill clock, so a one-year warrior
+# is clock-bound at about 96 rather than budget-bound at 84.5 as in part one.
+#
+# The question is whether "2 noobs take an average warrior" survives that. The
+# rows are yr6m-* (534 units) and yr1c-* (clock-bound, 622.6 units), and they are
+# compared with the gangs from parts one and two.
+
+defaults repeat=20 timeout=150 start=9
+
+# -- what the younger ages are worth, one on one ----------------------------------
+matrix group=age template=yr6m-poisoner,yr1c-poisoner tactic=default foe=@gm-poisoner repeat=50
+matrix group=age template=yr6m-macer,yr1c-macer tactic=default foe=@gm-macer repeat=50
+
+# -- fresh gangs against them -------------------------------------------------------
+matrix group=gang template=noob-mage,sq-noob-mage,noob-halberd tactic=default foe=@yr6m-poisoner,@yr1c-poisoner,@yr6m-macer,@yr1c-macer acount=2,3,4

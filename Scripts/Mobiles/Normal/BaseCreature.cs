@@ -3413,6 +3413,9 @@ namespace Server.Mobiles
                 case AIType.AI_Necro:
                     m_AI = new NecroAI(this);
                     break;
+                case AIType.AI_Rl:
+                    m_AI = new Server.Custom.Combat.RlCreatureAI(this);
+                    break;
             }
         }
 

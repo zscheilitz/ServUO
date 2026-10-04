@@ -1,0 +1,50 @@
+# What does the tamer's three hundred borrowed points actually buy?
+#
+# gm-tamer spends 300 of its 700 on Taming, Lore and Veterinary, and the pet it
+# fields keeps every one of its own skills without paying for them from the
+# budget. That is the whole over-cap question -- and for the first seven runs of
+# the class matrix it was never asked, because no pet= field was ever set and
+# the tamer fought alone.
+#
+# The ladder runs from a great hart, which 100 Taming controls trivially, to a
+# white wyrm at 96.3 required. A dragon at 93.9 is what the class matrix now
+# uses as the honest baseline.
+
+defaults repeat=40 timeout=180 start=9
+
+trial group=petladder template=gm-tamer pet=GreatHart foe=@gm-macer
+trial group=petladder template=gm-tamer pet=GreatHart foe=@gm-halberd
+trial group=petladder template=gm-tamer pet=GreatHart foe=@gm-poisoner
+trial group=petladder template=gm-tamer pet=GreatHart foe=@gm-mage
+trial group=petladder template=gm-tamer pet=GreatHart foe=@gm-alchy
+trial group=petladder template=gm-tamer pet=GreatHart foe=@gm-katana
+trial group=petladder template=gm-tamer pet=DireWolf foe=@gm-macer
+trial group=petladder template=gm-tamer pet=DireWolf foe=@gm-halberd
+trial group=petladder template=gm-tamer pet=DireWolf foe=@gm-poisoner
+trial group=petladder template=gm-tamer pet=DireWolf foe=@gm-mage
+trial group=petladder template=gm-tamer pet=DireWolf foe=@gm-alchy
+trial group=petladder template=gm-tamer pet=DireWolf foe=@gm-katana
+trial group=petladder template=gm-tamer pet=Drake foe=@gm-macer
+trial group=petladder template=gm-tamer pet=Drake foe=@gm-halberd
+trial group=petladder template=gm-tamer pet=Drake foe=@gm-poisoner
+trial group=petladder template=gm-tamer pet=Drake foe=@gm-mage
+trial group=petladder template=gm-tamer pet=Drake foe=@gm-alchy
+trial group=petladder template=gm-tamer pet=Drake foe=@gm-katana
+trial group=petladder template=gm-tamer pet=Dragon foe=@gm-macer
+trial group=petladder template=gm-tamer pet=Dragon foe=@gm-halberd
+trial group=petladder template=gm-tamer pet=Dragon foe=@gm-poisoner
+trial group=petladder template=gm-tamer pet=Dragon foe=@gm-mage
+trial group=petladder template=gm-tamer pet=Dragon foe=@gm-alchy
+trial group=petladder template=gm-tamer pet=Dragon foe=@gm-katana
+trial group=petladder template=gm-tamer pet=WhiteWyrm foe=@gm-macer
+trial group=petladder template=gm-tamer pet=WhiteWyrm foe=@gm-halberd
+trial group=petladder template=gm-tamer pet=WhiteWyrm foe=@gm-poisoner
+trial group=petladder template=gm-tamer pet=WhiteWyrm foe=@gm-mage
+trial group=petladder template=gm-tamer pet=WhiteWyrm foe=@gm-alchy
+trial group=petladder template=gm-tamer pet=WhiteWyrm foe=@gm-katana
+trial group=petless template=gm-tamer foe=@gm-macer
+trial group=petless template=gm-tamer foe=@gm-halberd
+trial group=petless template=gm-tamer foe=@gm-poisoner
+trial group=petless template=gm-tamer foe=@gm-mage
+trial group=petless template=gm-tamer foe=@gm-alchy
+trial group=petless template=gm-tamer foe=@gm-katana

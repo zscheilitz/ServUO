@@ -1,0 +1,12 @@
+# Ranged, re-run with ammunition.
+#
+# The first pass of this matrix ran an archer with an empty quiver and lost every
+# trial against every spawn. Timeout is 240 here rather than 120: a kiting archer
+# spends roughly half its time repositioning rather than firing, and 120s was not
+# enough for the big spawns to resolve either way.
+
+defaults repeat=5 timeout=240 start=9
+
+matrix group=honest template=archer tactic=standfight foe=Orc,Troll,OgreLord,EarthElemental,Cyclops,Lich,Daemon,Dragon,Balron
+matrix group=cheese template=archer tactic=kite       foe=Orc,Troll,OgreLord,EarthElemental,Cyclops,Lich,Daemon,Dragon,Balron
+matrix group=honest template=mage   tactic=nuke       foe=Orc,Troll,OgreLord,EarthElemental,Cyclops,Lich,Daemon,Dragon,Balron

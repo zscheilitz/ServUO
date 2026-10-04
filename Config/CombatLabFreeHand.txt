@@ -1,0 +1,14 @@
+# Does the free-hand rule on thrown potions actually bite?
+#
+# The squad matrix reported zero throw.handsfull tallies, which proves nothing
+# either way: every site that throws is inside DuelAlchemistTactic and gm-alchy
+# carries no weapon, so the gate had nothing to refuse. gm-alchy-armed is the
+# same build holding a war hammer and is the control that makes it measurable.
+#
+# Read a loss as an upper bound, not a point estimate: the armed build also
+# swings a hammer at zero Macing and pays two swings of tempo per disarm/re-arm
+# round trip, and both of those push the same way.
+
+defaults repeat=25 timeout=600 start=9
+
+matrix group=freehand template=gm-alchy,gm-alchy-armed tactic=default foe=@gm-macer,@gm-mage,@gm-archer

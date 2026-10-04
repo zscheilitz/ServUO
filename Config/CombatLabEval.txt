@@ -1,0 +1,12 @@
+# Evaluation: fixed repeat so the summary CSV is a clean measurement.
+#
+# Same five opponents as the pre-train batch, and the same templates the T2A
+# baseline used, so the policy's row can be read straight against gm-katana's
+# scripted numbers.
+defaults repeat=100 timeout=60 start=9
+
+trial group=eval template=gm-katana tactic=rl foe=@gm-katana  foetactic=duel-melee
+trial group=eval template=gm-katana tactic=rl foe=@gm-archer  foetactic=duel-archer
+trial group=eval template=gm-katana tactic=rl foe=@gm-mage    foetactic=duel-mage
+trial group=eval template=gm-katana tactic=rl foe=@gm-halberd foetactic=duel-melee
+trial group=eval template=gm-katana tactic=rl foe=@gm-macer   foetactic=duel-melee

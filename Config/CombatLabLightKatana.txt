@@ -1,0 +1,51 @@
+# A light-armour swordsman against the roster.
+#
+# Same build as gm-katana in every respect except the suit, so the column is
+# armour and nothing else. The leather version carries a Parry it can never roll,
+# having no shield; that is a real cost of going light and is left in rather than
+# respecced away, because respeccing would move two things at once.
+#
+# Under subtractive armour a fast weapon keeps 14.8 damage through leather and
+# 4.7 through plate, so the expectation is that these two are shredded in a
+# melee trade. What they buy is an armour offset of zero: no stamina tax under
+# ArmourFatigue, no meditation penalty, and against a MAGE no loss at all, since
+# pre-AoS spells ignore armour entirely.
+#
+# Run twice: once with ArmourFatigue off, once at the chosen magnitude. The
+# lever is worth more to these builds than to any other melee template.
+
+defaults repeat=20 timeout=600 start=9
+
+trial group=mirror template=gm-katana-studded foe=@gm-katana-studded
+trial group=cross template=gm-katana-studded foe=@gm-katana
+trial group=cross template=gm-katana-studded foe=@gm-axe
+trial group=cross template=gm-katana-studded foe=@gm-halberd
+trial group=cross template=gm-katana-studded foe=@gm-macer
+trial group=cross template=gm-katana-studded foe=@gm-fencer
+trial group=cross template=gm-katana-studded foe=@gm-poisoner
+trial group=cross template=gm-katana-studded foe=@gm-archer
+trial group=cross template=gm-katana-studded foe=@gm-bowman
+trial group=cross template=gm-katana-studded foe=@gm-mage
+trial group=cross template=gm-katana-studded foe=@gm-mage-str
+trial group=cross template=gm-katana-studded foe=@gm-medmage
+trial group=cross template=gm-katana-studded foe=@gm-tankmage
+trial group=cross template=gm-katana-studded foe=@gm-alchy
+trial group=cross template=gm-katana-studded foe=@gm-tamer foepet=Dragon
+trial group=cross template=gm-katana-studded foe=@gm-turtle
+trial group=mirror template=gm-katana-leather foe=@gm-katana-leather
+trial group=cross template=gm-katana-leather foe=@gm-katana
+trial group=cross template=gm-katana-leather foe=@gm-axe
+trial group=cross template=gm-katana-leather foe=@gm-halberd
+trial group=cross template=gm-katana-leather foe=@gm-macer
+trial group=cross template=gm-katana-leather foe=@gm-fencer
+trial group=cross template=gm-katana-leather foe=@gm-poisoner
+trial group=cross template=gm-katana-leather foe=@gm-archer
+trial group=cross template=gm-katana-leather foe=@gm-bowman
+trial group=cross template=gm-katana-leather foe=@gm-mage
+trial group=cross template=gm-katana-leather foe=@gm-mage-str
+trial group=cross template=gm-katana-leather foe=@gm-medmage
+trial group=cross template=gm-katana-leather foe=@gm-tankmage
+trial group=cross template=gm-katana-leather foe=@gm-alchy
+trial group=cross template=gm-katana-leather foe=@gm-tamer foepet=Dragon
+trial group=cross template=gm-katana-leather foe=@gm-turtle
+trial group=cross template=gm-katana-studded foe=@gm-katana-leather

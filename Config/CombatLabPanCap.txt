@@ -1,0 +1,30 @@
+# Pan-skill cap feasibility: can fresh characters still take older ones?
+#
+# UO-Blackrock docs/03-skill-budget.md. The total cap grows with active age and
+# is weighted by the square of each skill: 300 units at creation, 500 at one
+# year, 700 at two, 1100 at four. The target, from the redesign notes: "2 noobs
+# should be able to take an average warrior, and 4 a vet".
+#
+# Defenders keep one chassis across ages (LabTemplate.RegisterAged), so budget
+# is the only thing that differs. gm-poisoner and gm-macer are the two-year rows.
+#
+# Gangs are under three creation rules:
+#   noob-*      today's rule, 400 linear points (320 square units)
+#   sq-noob-*   300 square units -- one skill trimmed to 66
+#   lin-noob-*  300 linear points -- a whole skill gone
+#
+# repeat=20 on the gang cells is a standard error near 11 points at p=0.5, which
+# is enough to find a breakpoint and not enough to rank two close cells.
+
+defaults repeat=20 timeout=150 start=9
+
+# -- calibration: a mirror has to land near 0.5 --------------------------------
+trial group=mirror template=gm-poisoner foe=@gm-poisoner repeat=50
+trial group=mirror template=gm-macer foe=@gm-macer repeat=50
+
+# -- what age buys, one on one --------------------------------------------------
+matrix group=age template=yr1-poisoner,yr4-poisoner tactic=default foe=@gm-poisoner repeat=50
+matrix group=age template=yr1-macer,yr4-macer tactic=default foe=@gm-macer repeat=50
+
+# -- gangs against each age -----------------------------------------------------
+matrix group=gang template=noob-swords,sq-noob-swords,lin-noob-swords,noob-mage,sq-noob-mage,lin-noob-mage tactic=default foe=@yr1-poisoner,@gm-poisoner,@yr4-poisoner,@yr1-macer,@gm-macer,@yr4-macer acount=1,2,3,4,6

@@ -1,0 +1,7 @@
+# Enough concurrent agents, for long enough, that a 600-step smoke test can
+# actually reach 600 steps.
+defaults repeat=10 timeout=120 start=9
+
+trial group=rl template=gm-katana tactic=rl foe=@gm-katana foetactic=rl
+trial group=rl template=gm-mage   tactic=rl foe=@gm-katana foetactic=rl
+trial group=rl template=gm-fencer tactic=rl foe=@gm-mage   foetactic=rl

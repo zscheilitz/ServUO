@@ -1,0 +1,32 @@
+# Does running the chaser out of breath first actually pay?
+#
+# It cannot under stock rules. Mobile.cs:2149-2175 does not advance
+# NextCombatTime while the attacker is out of range -- the out-of-range branch
+# returns without touching it -- so a chase BANKS his swing instead of spending
+# it, and he connects the instant he arrives. Running someone around was free
+# for him.
+#
+# ArmourFatigue is the only thing that changes it: running in plate burns
+# stamina, and pre-AoS swing delay is (Stam + 100) * speed, so a drained chaser
+# swings roughly a third slower once he gets there. He still catches you -- the
+# tax slows swings, not movement -- so this is a discount on an unavoidable
+# exchange, not an escape.
+#
+# The mage and the archer are deliberately both here because they pay very
+# different prices for the same manoeuvre:
+#
+#   a mage casts while moving, so the opening is nearly free
+#   an archer must stand still 250ms to loose, so the whole opening is silent
+#
+# If the archer variant loses, that is the stand-still rule showing up as a
+# strategic cost rather than a per-shot one.
+#
+# This also re-tests the 0.015 magnitude from the other side: if a tactic built
+# to exploit the drain makes plate soft, the tax is set too high even though the
+# passive table looked reasonable.
+#
+# 2 templates x 2 tactics x 6 foes x 20 = 480, twice over = 960 duels.
+
+defaults repeat=20 timeout=600 start=9
+matrix template=gm-mage,gm-medmage tactic=duel-mage-legacy,duel-mage-drain foe=@gm-macer,@gm-halberd,@gm-poisoner,@gm-katana,@gm-tankmage,@gm-axe
+matrix template=gm-archer,gm-bowman tactic=duel-archer,duel-archer-drain foe=@gm-macer,@gm-halberd,@gm-poisoner,@gm-katana,@gm-tankmage,@gm-axe

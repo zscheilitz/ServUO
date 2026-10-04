@@ -1,0 +1,17 @@
+# Timing probe for gang fights. Not a result -- three repeats decides nothing.
+#
+# Only here to answer two mechanical questions before a big matrix is committed:
+# how long a 3v3 actually takes on the fast clock, and whether the mirror comes
+# back near 0.500 at gang size (the 1v1 table has an unexplained +0.08
+# template-side bias, and if that grows with team size the squad numbers are
+# worth less than they look).
+#
+# The three cells are deliberately the extremes: the mirror, the all-kiter gang
+# that should struggle to hold a line, and the mixed gang that is the whole
+# point of the exercise.
+
+defaults repeat=3 timeout=600 start=9
+
+trial group=mirror template=gm-macer+gm-macer+gm-macer tactic=default foe=@gm-macer count=3
+trial group=probe  template=gm-mage+gm-mage+gm-mage    tactic=default foe=@gm-macer count=3
+trial group=probe  template=gm-mage+gm-archer+gm-macer tactic=default foe=@gm-macer count=3

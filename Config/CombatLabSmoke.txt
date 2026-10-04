@@ -1,0 +1,9 @@
+# One trial, to get the shard booted and shut down again.
+#
+# Used as a smoke test: the value is not the fight, it is everything the console
+# says on the way up -- module placement, config warnings, and any exception a
+# new system throws at ServerStarted.
+
+defaults repeat=1 timeout=60 start=9
+
+trial group=smoke template=gm-macer foe=@gm-macer

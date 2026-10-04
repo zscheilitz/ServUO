@@ -1,0 +1,30 @@
+# Is the gang's advantage the bodies, or the co-ordination?
+#
+# LabTrial.Focus is a property of the TRIAL, not of a side: focus=false makes
+# both gangs pick their nearest enemy instead of the weakest, so this is a
+# symmetric change to how well co-ordinated everyone is, not a handicap on one
+# side. Run against the focus=true numbers from CombatLabSquads.
+#
+# The prediction worth writing down before the run: focus fire should favour
+# whoever kills fastest, because collapsing three attackers onto one target
+# converts a damage lead into a body removed, and a body removed is a permanent
+# reduction in the enemy's damage. That is a burst weapon's argument, and the
+# WarHammer is the second-hardest hitting weapon of the thirty-two measured.
+# If the macer squad's edge shrinks with focus=false, the edge was never the
+# armour or the weapon -- it was that three of them delete a mage before the
+# mage's own damage has time to matter.
+#
+# Squads chosen to span the range: the mirror, the pure kiters, the pure
+# poisoners, and the two mixed squads that the focus=true run will have shown
+# to be closest to even.
+
+defaults repeat=25 timeout=900 focus=false start=9
+
+trial group=nofocus template=gm-macer+gm-macer+gm-macer tactic=default foe=@gm-macer count=3
+trial group=nofocus template=gm-mage+gm-mage+gm-mage tactic=default foe=@gm-macer count=3
+trial group=nofocus template=gm-archer+gm-archer+gm-archer tactic=default foe=@gm-macer count=3
+trial group=nofocus template=gm-poisoner+gm-poisoner+gm-poisoner tactic=default foe=@gm-macer count=3
+trial group=nofocus template=gm-alchy+gm-alchy+gm-alchy tactic=default foe=@gm-macer count=3
+trial group=nofocus template=gm-tankmage+gm-tankmage+gm-tankmage tactic=default foe=@gm-macer count=3
+trial group=nofocus template=gm-mage+gm-archer+gm-macer tactic=default foe=@gm-macer count=3
+trial group=nofocus template=gm-mage+gm-mage+gm-macer tactic=default foe=@gm-macer count=3

@@ -39,7 +39,11 @@ namespace Server.Mobiles
 		AI_Spellweaving,
 		AI_Mystic,
 		AI_Paladin,
-		AI_Necro
+		AI_Necro,
+
+		// Driven by an external policy over the combat lab's bridge
+		// (Custom/Combat/RlCreature.cs). Decides nothing on its own timer.
+		AI_Rl
 	}
 
 	public enum ActionType

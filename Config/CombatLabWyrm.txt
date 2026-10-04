@@ -1,0 +1,29 @@
+# Why is the white wyrm worse than the dragon?
+#
+# The ladder put gm-tamer+Dragon at 0.527 and gm-tamer+WhiteWyrm at 0.350, which
+# is backwards: the wyrm costs more taming (96.3 against 93.9), has GM Magery
+# against the dragon's 30, more virtual armour and better resistances on paper.
+#
+# The split in the ladder points at armour rather than casting -- the wyrm was
+# AHEAD against gm-alchy in studded (52 to 40) and far behind against every plate
+# build (10-20 against 40-50). Two candidate causes, and this batch separates
+# them by varying only what the target is wearing:
+#
+#   the wyrm does 50% cold, the dragon 100% physical, so if any of the era's
+#   damage routing treats them differently, plate is where it shows
+#
+#   the wyrm stops to cast, which costs tempo against anything it cannot
+#   burst down, and plate is exactly that
+#
+# Same tamer, same tactic, same opponent skills. Only the pet and the suit move.
+
+defaults repeat=60 timeout=180 start=9
+
+trial group=wyrm template=gm-tamer pet=Dragon foe=@w-Katana
+trial group=wyrm template=gm-tamer pet=WhiteWyrm foe=@w-Katana
+trial group=wyrm template=gm-tamer pet=Dragon foe=@gm-mage
+trial group=wyrm template=gm-tamer pet=WhiteWyrm foe=@gm-mage
+trial group=wyrm template=gm-tamer pet=Dragon foe=@gm-alchy
+trial group=wyrm template=gm-tamer pet=WhiteWyrm foe=@gm-alchy
+trial group=wyrm template=gm-tamer pet=Dragon foe=@gm-turtle
+trial group=wyrm template=gm-tamer pet=WhiteWyrm foe=@gm-turtle

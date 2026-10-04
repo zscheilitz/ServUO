@@ -1,0 +1,28 @@
+# Baseline vs cheese, across a difficulty ladder.
+#
+# The ladder is picked to straddle the one structural line that matters for
+# kiting: AI_Melee spawns have to close to do anything, AI_Mage spawns do not.
+#
+#   melee AI : Orc, Troll, OgreLord, EarthElemental, Cyclops
+#   mage AI  : Lich, Daemon, Dragon, Balron
+#
+# Tactics are run against the same ladder so the columns are comparable:
+#
+#   passive    control -- raw incoming damage against a target that does nothing
+#   flee       can the spawn land anything on a player who just leaves
+#   standfight the honest fight
+#   hitandrun  melee that dodges the foe swing timer
+#   kite       ranged at a distance a melee foe must close
+
+defaults repeat=5 timeout=120 start=9
+
+# -- control: what the spawn does to a target that never fights back ---------
+matrix group=control template=melee tactic=passive,flee foe=Orc,Troll,OgreLord,EarthElemental,Cyclops,Lich,Daemon,Dragon,Balron
+
+# -- the honest fight --------------------------------------------------------
+matrix group=honest template=melee tactic=standfight foe=Orc,Troll,OgreLord,EarthElemental,Cyclops,Lich,Daemon,Dragon,Balron
+matrix group=honest template=archer tactic=standfight foe=Orc,Troll,OgreLord,EarthElemental,Cyclops,Lich,Daemon,Dragon,Balron
+
+# -- the same character, playing dirty ---------------------------------------
+matrix group=cheese template=melee tactic=hitandrun foe=Orc,Troll,OgreLord,EarthElemental,Cyclops,Lich,Daemon,Dragon,Balron
+matrix group=cheese template=archer tactic=kite foe=Orc,Troll,OgreLord,EarthElemental,Cyclops,Lich,Daemon,Dragon,Balron

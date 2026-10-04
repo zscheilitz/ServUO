@@ -1,0 +1,33 @@
+# Is the warrior's Greater Heal already interruptible, and does it matter?
+#
+# The measured reason the soft mage loses is not damage. A warrior Greater Heal
+# restores 4.14 points per mana, cannot be resisted, and pays for roughly ninety
+# points a duel; the mage's best bolt buys 1.52 points of damage per mana. The
+# rotation that dealt the most damage of any tried (duel-mage-quake, 62.0 a
+# fight) won none of 230 duels. Out-damaging a healer is not on offer.
+#
+# Denying the heal might be. Pre-AoS a damaged caster is disturbed with no
+# expansion gate on the call (Mobile.cs:5633-5636), and the only refusal in
+# CheckCasterDisruption is for a non-player caster (Spell.cs:250-254), which a
+# lab bot is not. First-circle spells are immune (Spell.cs:614-617), so Heal
+# cannot be touched and Greater Heal, at the fourth circle, can.
+#
+# No mage rotation measured so far has ever tried. This run is worth doing
+# before any ruleset change, because it costs nothing and, if it works, it moves
+# the mage without moving the tank mage -- and a balance lever aimed at a
+# problem a tactic already solves would be a lever aimed at nothing.
+#
+#   duel-mage-legacy     the control: best mage rotation measured, 0.142
+#   duel-mage-interrupt  the same rotation, plus a four mana Magic Arrow thrown
+#                        at any disruptible cast the foe starts
+#
+# Read the result off three things, not just the win rate:
+#   - foe_breakdown heal.GreaterHeal should FALL if interrupts are landing
+#   - interrupt.try counts the windows the tactic saw
+#   - interrupt.gheal counts how many of those were actually a Greater Heal
+#
+# Foes are the top of the class table plus the tank mage, on default tactics.
+# 2 templates x 2 tactics x 6 foes x 20 = 480 duels.
+
+defaults repeat=20 timeout=600 start=9
+matrix template=gm-mage,gm-medmage tactic=duel-mage-legacy,duel-mage-interrupt foe=@gm-macer,@gm-halberd,@gm-poisoner,@gm-katana,@gm-tankmage,@gm-axe

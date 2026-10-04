@@ -1,0 +1,5 @@
+# Bridge smoke test: both sides driven by the external policy.
+defaults repeat=4 timeout=60 start=9
+
+trial group=rl template=gm-katana tactic=rl foe=@gm-katana foetactic=rl
+trial group=rl template=gm-mage   tactic=rl foe=@gm-katana foetactic=rl

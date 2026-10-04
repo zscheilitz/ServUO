@@ -1,0 +1,132 @@
+# The archers' two dead slots.
+#
+# gm-archer and gm-bowman carry Wrestling and Alchemy. A player holding a bow
+# defends with Archery, so Wrestling never rolls; Alchemy was there for stronger
+# potions, and BasePotion.Scale stops scaling off the AoS path. 200 of 700 points.
+#
+# duel-archer calls Survive, so Magery's greater heal is live with reagents, and
+# studded leather allows half meditation. k-<Weapon>-actl is the current layout;
+# see LabWeaponSweep.ArcherKits for the rest.
+
+defaults repeat=30 timeout=150 start=9
+
+trial group=archerkits template=k-Bow-actl foe=@gm-katana
+trial group=archerkits template=k-Bow-actl foe=@gm-axe
+trial group=archerkits template=k-Bow-actl foe=@gm-halberd
+trial group=archerkits template=k-Bow-actl foe=@gm-macer
+trial group=archerkits template=k-Bow-actl foe=@gm-fencer
+trial group=archerkits template=k-Bow-actl foe=@gm-poisoner
+trial group=archerkits template=k-Bow-actl foe=@gm-archer
+trial group=archerkits template=k-Bow-actl foe=@gm-bowman
+trial group=archerkits template=k-Bow-actl foe=@gm-mage
+trial group=archerkits template=k-Bow-actl foe=@gm-mage-str
+trial group=archerkits template=k-Bow-actl foe=@gm-medmage
+trial group=archerkits template=k-Bow-actl foe=@gm-tankmage
+trial group=archerkits template=k-Bow-actl foe=@gm-alchy
+trial group=archerkits template=k-Bow-actl foe=@gm-tamer foepet=Dragon
+trial group=archerkits template=k-Bow-actl foe=@gm-turtle
+trial group=archerkits template=k-Bow-amag foe=@gm-katana
+trial group=archerkits template=k-Bow-amag foe=@gm-axe
+trial group=archerkits template=k-Bow-amag foe=@gm-halberd
+trial group=archerkits template=k-Bow-amag foe=@gm-macer
+trial group=archerkits template=k-Bow-amag foe=@gm-fencer
+trial group=archerkits template=k-Bow-amag foe=@gm-poisoner
+trial group=archerkits template=k-Bow-amag foe=@gm-archer
+trial group=archerkits template=k-Bow-amag foe=@gm-bowman
+trial group=archerkits template=k-Bow-amag foe=@gm-mage
+trial group=archerkits template=k-Bow-amag foe=@gm-mage-str
+trial group=archerkits template=k-Bow-amag foe=@gm-medmage
+trial group=archerkits template=k-Bow-amag foe=@gm-tankmage
+trial group=archerkits template=k-Bow-amag foe=@gm-alchy
+trial group=archerkits template=k-Bow-amag foe=@gm-tamer foepet=Dragon
+trial group=archerkits template=k-Bow-amag foe=@gm-turtle
+trial group=archerkits template=k-Bow-amagi foe=@gm-katana
+trial group=archerkits template=k-Bow-amagi foe=@gm-axe
+trial group=archerkits template=k-Bow-amagi foe=@gm-halberd
+trial group=archerkits template=k-Bow-amagi foe=@gm-macer
+trial group=archerkits template=k-Bow-amagi foe=@gm-fencer
+trial group=archerkits template=k-Bow-amagi foe=@gm-poisoner
+trial group=archerkits template=k-Bow-amagi foe=@gm-archer
+trial group=archerkits template=k-Bow-amagi foe=@gm-bowman
+trial group=archerkits template=k-Bow-amagi foe=@gm-mage
+trial group=archerkits template=k-Bow-amagi foe=@gm-mage-str
+trial group=archerkits template=k-Bow-amagi foe=@gm-medmage
+trial group=archerkits template=k-Bow-amagi foe=@gm-tankmage
+trial group=archerkits template=k-Bow-amagi foe=@gm-alchy
+trial group=archerkits template=k-Bow-amagi foe=@gm-tamer foepet=Dragon
+trial group=archerkits template=k-Bow-amagi foe=@gm-turtle
+trial group=archerkits template=k-Bow-amagw foe=@gm-katana
+trial group=archerkits template=k-Bow-amagw foe=@gm-axe
+trial group=archerkits template=k-Bow-amagw foe=@gm-halberd
+trial group=archerkits template=k-Bow-amagw foe=@gm-macer
+trial group=archerkits template=k-Bow-amagw foe=@gm-fencer
+trial group=archerkits template=k-Bow-amagw foe=@gm-poisoner
+trial group=archerkits template=k-Bow-amagw foe=@gm-archer
+trial group=archerkits template=k-Bow-amagw foe=@gm-bowman
+trial group=archerkits template=k-Bow-amagw foe=@gm-mage
+trial group=archerkits template=k-Bow-amagw foe=@gm-mage-str
+trial group=archerkits template=k-Bow-amagw foe=@gm-medmage
+trial group=archerkits template=k-Bow-amagw foe=@gm-tankmage
+trial group=archerkits template=k-Bow-amagw foe=@gm-alchy
+trial group=archerkits template=k-Bow-amagw foe=@gm-tamer foepet=Dragon
+trial group=archerkits template=k-Bow-amagw foe=@gm-turtle
+trial group=archerkits template=k-HeavyCrossbow-actl foe=@gm-katana
+trial group=archerkits template=k-HeavyCrossbow-actl foe=@gm-axe
+trial group=archerkits template=k-HeavyCrossbow-actl foe=@gm-halberd
+trial group=archerkits template=k-HeavyCrossbow-actl foe=@gm-macer
+trial group=archerkits template=k-HeavyCrossbow-actl foe=@gm-fencer
+trial group=archerkits template=k-HeavyCrossbow-actl foe=@gm-poisoner
+trial group=archerkits template=k-HeavyCrossbow-actl foe=@gm-archer
+trial group=archerkits template=k-HeavyCrossbow-actl foe=@gm-bowman
+trial group=archerkits template=k-HeavyCrossbow-actl foe=@gm-mage
+trial group=archerkits template=k-HeavyCrossbow-actl foe=@gm-mage-str
+trial group=archerkits template=k-HeavyCrossbow-actl foe=@gm-medmage
+trial group=archerkits template=k-HeavyCrossbow-actl foe=@gm-tankmage
+trial group=archerkits template=k-HeavyCrossbow-actl foe=@gm-alchy
+trial group=archerkits template=k-HeavyCrossbow-actl foe=@gm-tamer foepet=Dragon
+trial group=archerkits template=k-HeavyCrossbow-actl foe=@gm-turtle
+trial group=archerkits template=k-HeavyCrossbow-amag foe=@gm-katana
+trial group=archerkits template=k-HeavyCrossbow-amag foe=@gm-axe
+trial group=archerkits template=k-HeavyCrossbow-amag foe=@gm-halberd
+trial group=archerkits template=k-HeavyCrossbow-amag foe=@gm-macer
+trial group=archerkits template=k-HeavyCrossbow-amag foe=@gm-fencer
+trial group=archerkits template=k-HeavyCrossbow-amag foe=@gm-poisoner
+trial group=archerkits template=k-HeavyCrossbow-amag foe=@gm-archer
+trial group=archerkits template=k-HeavyCrossbow-amag foe=@gm-bowman
+trial group=archerkits template=k-HeavyCrossbow-amag foe=@gm-mage
+trial group=archerkits template=k-HeavyCrossbow-amag foe=@gm-mage-str
+trial group=archerkits template=k-HeavyCrossbow-amag foe=@gm-medmage
+trial group=archerkits template=k-HeavyCrossbow-amag foe=@gm-tankmage
+trial group=archerkits template=k-HeavyCrossbow-amag foe=@gm-alchy
+trial group=archerkits template=k-HeavyCrossbow-amag foe=@gm-tamer foepet=Dragon
+trial group=archerkits template=k-HeavyCrossbow-amag foe=@gm-turtle
+trial group=archerkits template=k-HeavyCrossbow-amagi foe=@gm-katana
+trial group=archerkits template=k-HeavyCrossbow-amagi foe=@gm-axe
+trial group=archerkits template=k-HeavyCrossbow-amagi foe=@gm-halberd
+trial group=archerkits template=k-HeavyCrossbow-amagi foe=@gm-macer
+trial group=archerkits template=k-HeavyCrossbow-amagi foe=@gm-fencer
+trial group=archerkits template=k-HeavyCrossbow-amagi foe=@gm-poisoner
+trial group=archerkits template=k-HeavyCrossbow-amagi foe=@gm-archer
+trial group=archerkits template=k-HeavyCrossbow-amagi foe=@gm-bowman
+trial group=archerkits template=k-HeavyCrossbow-amagi foe=@gm-mage
+trial group=archerkits template=k-HeavyCrossbow-amagi foe=@gm-mage-str
+trial group=archerkits template=k-HeavyCrossbow-amagi foe=@gm-medmage
+trial group=archerkits template=k-HeavyCrossbow-amagi foe=@gm-tankmage
+trial group=archerkits template=k-HeavyCrossbow-amagi foe=@gm-alchy
+trial group=archerkits template=k-HeavyCrossbow-amagi foe=@gm-tamer foepet=Dragon
+trial group=archerkits template=k-HeavyCrossbow-amagi foe=@gm-turtle
+trial group=archerkits template=k-HeavyCrossbow-amagw foe=@gm-katana
+trial group=archerkits template=k-HeavyCrossbow-amagw foe=@gm-axe
+trial group=archerkits template=k-HeavyCrossbow-amagw foe=@gm-halberd
+trial group=archerkits template=k-HeavyCrossbow-amagw foe=@gm-macer
+trial group=archerkits template=k-HeavyCrossbow-amagw foe=@gm-fencer
+trial group=archerkits template=k-HeavyCrossbow-amagw foe=@gm-poisoner
+trial group=archerkits template=k-HeavyCrossbow-amagw foe=@gm-archer
+trial group=archerkits template=k-HeavyCrossbow-amagw foe=@gm-bowman
+trial group=archerkits template=k-HeavyCrossbow-amagw foe=@gm-mage
+trial group=archerkits template=k-HeavyCrossbow-amagw foe=@gm-mage-str
+trial group=archerkits template=k-HeavyCrossbow-amagw foe=@gm-medmage
+trial group=archerkits template=k-HeavyCrossbow-amagw foe=@gm-tankmage
+trial group=archerkits template=k-HeavyCrossbow-amagw foe=@gm-alchy
+trial group=archerkits template=k-HeavyCrossbow-amagw foe=@gm-tamer foepet=Dragon
+trial group=archerkits template=k-HeavyCrossbow-amagw foe=@gm-turtle

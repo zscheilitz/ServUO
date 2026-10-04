@@ -1,0 +1,27 @@
+# A/B for the pursuit levers in Scripts/Custom/MobAI.
+#
+# Run this batch three times against the same binary, changing only the
+# environment:
+#
+#   (baseline)                 no MOBAI_* set
+#   $env:MOBAI_CHASE  = "1"    frustrated pursuers accelerate
+#   $env:MOBAI_GIVEUP = "1"    frustrated pursuers break off and recover
+#
+# Only the cells the levers can possibly affect are here, so the comparison runs
+# in a few minutes rather than half an hour.
+#
+# reengage=false on the flee cells: the lab normally re-aggros anything that
+# drops combat, so that a trial measures fighting rather than leash behaviour.
+# For GiveUp that would immediately undo the mechanic under test.
+
+defaults repeat=5 timeout=180 start=9
+
+# Can a melee spawn touch a player who just runs? Baseline answer: never.
+matrix group=flee template=melee tactic=flee reengage=false foe=Orc,Troll,OgreLord,EarthElemental,Cyclops
+
+# Ranged kiting against spawns that have to close.
+matrix group=kite template=archer tactic=kite foe=Troll,OgreLord,EarthElemental,Cyclops
+
+# The honest fight, as a control: whatever the levers do, they must not change
+# the toe-to-toe numbers, because a pursuer in reach is never frustrated.
+matrix group=honest template=melee tactic=standfight foe=Troll,OgreLord,Cyclops

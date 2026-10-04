@@ -1,0 +1,164 @@
+# The full class table, 17 classes, repeat 20.
+#
+# Run twice: once with the three locked-in levers off (the control) and once
+# with them on. The levers are ArmourFatigue at 0.015 run-only, FocusedMeditation,
+# and MedResist in value mode.
+#
+# The two light swordsmen are included because they are the cleanest probe of
+# what armour is worth: identical to gm-katana in every respect except the suit.
+
+defaults repeat=20 timeout=600 start=9
+
+trial group=mirror template=gm-katana foe=@gm-katana
+trial group=cross template=gm-katana foe=@gm-axe
+trial group=cross template=gm-katana foe=@gm-halberd
+trial group=cross template=gm-katana foe=@gm-macer
+trial group=cross template=gm-katana foe=@gm-fencer
+trial group=cross template=gm-katana foe=@gm-poisoner
+trial group=cross template=gm-katana foe=@gm-archer
+trial group=cross template=gm-katana foe=@gm-bowman
+trial group=cross template=gm-katana foe=@gm-mage
+trial group=cross template=gm-katana foe=@gm-mage-str
+trial group=cross template=gm-katana foe=@gm-medmage
+trial group=cross template=gm-katana foe=@gm-tankmage
+trial group=cross template=gm-katana foe=@gm-alchy
+trial group=cross template=gm-katana foe=@gm-tamer foepet=Dragon
+trial group=cross template=gm-katana foe=@gm-turtle
+trial group=cross template=gm-katana foe=@gm-katana-studded
+trial group=cross template=gm-katana foe=@gm-katana-leather
+trial group=mirror template=gm-axe foe=@gm-axe
+trial group=cross template=gm-axe foe=@gm-halberd
+trial group=cross template=gm-axe foe=@gm-macer
+trial group=cross template=gm-axe foe=@gm-fencer
+trial group=cross template=gm-axe foe=@gm-poisoner
+trial group=cross template=gm-axe foe=@gm-archer
+trial group=cross template=gm-axe foe=@gm-bowman
+trial group=cross template=gm-axe foe=@gm-mage
+trial group=cross template=gm-axe foe=@gm-mage-str
+trial group=cross template=gm-axe foe=@gm-medmage
+trial group=cross template=gm-axe foe=@gm-tankmage
+trial group=cross template=gm-axe foe=@gm-alchy
+trial group=cross template=gm-axe foe=@gm-tamer foepet=Dragon
+trial group=cross template=gm-axe foe=@gm-turtle
+trial group=cross template=gm-axe foe=@gm-katana-studded
+trial group=cross template=gm-axe foe=@gm-katana-leather
+trial group=mirror template=gm-halberd foe=@gm-halberd
+trial group=cross template=gm-halberd foe=@gm-macer
+trial group=cross template=gm-halberd foe=@gm-fencer
+trial group=cross template=gm-halberd foe=@gm-poisoner
+trial group=cross template=gm-halberd foe=@gm-archer
+trial group=cross template=gm-halberd foe=@gm-bowman
+trial group=cross template=gm-halberd foe=@gm-mage
+trial group=cross template=gm-halberd foe=@gm-mage-str
+trial group=cross template=gm-halberd foe=@gm-medmage
+trial group=cross template=gm-halberd foe=@gm-tankmage
+trial group=cross template=gm-halberd foe=@gm-alchy
+trial group=cross template=gm-halberd foe=@gm-tamer foepet=Dragon
+trial group=cross template=gm-halberd foe=@gm-turtle
+trial group=cross template=gm-halberd foe=@gm-katana-studded
+trial group=cross template=gm-halberd foe=@gm-katana-leather
+trial group=mirror template=gm-macer foe=@gm-macer
+trial group=cross template=gm-macer foe=@gm-fencer
+trial group=cross template=gm-macer foe=@gm-poisoner
+trial group=cross template=gm-macer foe=@gm-archer
+trial group=cross template=gm-macer foe=@gm-bowman
+trial group=cross template=gm-macer foe=@gm-mage
+trial group=cross template=gm-macer foe=@gm-mage-str
+trial group=cross template=gm-macer foe=@gm-medmage
+trial group=cross template=gm-macer foe=@gm-tankmage
+trial group=cross template=gm-macer foe=@gm-alchy
+trial group=cross template=gm-macer foe=@gm-tamer foepet=Dragon
+trial group=cross template=gm-macer foe=@gm-turtle
+trial group=cross template=gm-macer foe=@gm-katana-studded
+trial group=cross template=gm-macer foe=@gm-katana-leather
+trial group=mirror template=gm-fencer foe=@gm-fencer
+trial group=cross template=gm-fencer foe=@gm-poisoner
+trial group=cross template=gm-fencer foe=@gm-archer
+trial group=cross template=gm-fencer foe=@gm-bowman
+trial group=cross template=gm-fencer foe=@gm-mage
+trial group=cross template=gm-fencer foe=@gm-mage-str
+trial group=cross template=gm-fencer foe=@gm-medmage
+trial group=cross template=gm-fencer foe=@gm-tankmage
+trial group=cross template=gm-fencer foe=@gm-alchy
+trial group=cross template=gm-fencer foe=@gm-tamer foepet=Dragon
+trial group=cross template=gm-fencer foe=@gm-turtle
+trial group=cross template=gm-fencer foe=@gm-katana-studded
+trial group=cross template=gm-fencer foe=@gm-katana-leather
+trial group=mirror template=gm-poisoner foe=@gm-poisoner
+trial group=cross template=gm-poisoner foe=@gm-archer
+trial group=cross template=gm-poisoner foe=@gm-bowman
+trial group=cross template=gm-poisoner foe=@gm-mage
+trial group=cross template=gm-poisoner foe=@gm-mage-str
+trial group=cross template=gm-poisoner foe=@gm-medmage
+trial group=cross template=gm-poisoner foe=@gm-tankmage
+trial group=cross template=gm-poisoner foe=@gm-alchy
+trial group=cross template=gm-poisoner foe=@gm-tamer foepet=Dragon
+trial group=cross template=gm-poisoner foe=@gm-turtle
+trial group=cross template=gm-poisoner foe=@gm-katana-studded
+trial group=cross template=gm-poisoner foe=@gm-katana-leather
+trial group=mirror template=gm-archer foe=@gm-archer
+trial group=cross template=gm-archer foe=@gm-bowman
+trial group=cross template=gm-archer foe=@gm-mage
+trial group=cross template=gm-archer foe=@gm-mage-str
+trial group=cross template=gm-archer foe=@gm-medmage
+trial group=cross template=gm-archer foe=@gm-tankmage
+trial group=cross template=gm-archer foe=@gm-alchy
+trial group=cross template=gm-archer foe=@gm-tamer foepet=Dragon
+trial group=cross template=gm-archer foe=@gm-turtle
+trial group=cross template=gm-archer foe=@gm-katana-studded
+trial group=cross template=gm-archer foe=@gm-katana-leather
+trial group=mirror template=gm-bowman foe=@gm-bowman
+trial group=cross template=gm-bowman foe=@gm-mage
+trial group=cross template=gm-bowman foe=@gm-mage-str
+trial group=cross template=gm-bowman foe=@gm-medmage
+trial group=cross template=gm-bowman foe=@gm-tankmage
+trial group=cross template=gm-bowman foe=@gm-alchy
+trial group=cross template=gm-bowman foe=@gm-tamer foepet=Dragon
+trial group=cross template=gm-bowman foe=@gm-turtle
+trial group=cross template=gm-bowman foe=@gm-katana-studded
+trial group=cross template=gm-bowman foe=@gm-katana-leather
+trial group=mirror template=gm-mage foe=@gm-mage
+trial group=cross template=gm-mage foe=@gm-mage-str
+trial group=cross template=gm-mage foe=@gm-medmage
+trial group=cross template=gm-mage foe=@gm-tankmage
+trial group=cross template=gm-mage foe=@gm-alchy
+trial group=cross template=gm-mage foe=@gm-tamer foepet=Dragon
+trial group=cross template=gm-mage foe=@gm-turtle
+trial group=cross template=gm-mage foe=@gm-katana-studded
+trial group=cross template=gm-mage foe=@gm-katana-leather
+trial group=mirror template=gm-mage-str foe=@gm-mage-str
+trial group=cross template=gm-mage-str foe=@gm-medmage
+trial group=cross template=gm-mage-str foe=@gm-tankmage
+trial group=cross template=gm-mage-str foe=@gm-alchy
+trial group=cross template=gm-mage-str foe=@gm-tamer foepet=Dragon
+trial group=cross template=gm-mage-str foe=@gm-turtle
+trial group=cross template=gm-mage-str foe=@gm-katana-studded
+trial group=cross template=gm-mage-str foe=@gm-katana-leather
+trial group=mirror template=gm-medmage foe=@gm-medmage
+trial group=cross template=gm-medmage foe=@gm-tankmage
+trial group=cross template=gm-medmage foe=@gm-alchy
+trial group=cross template=gm-medmage foe=@gm-tamer foepet=Dragon
+trial group=cross template=gm-medmage foe=@gm-turtle
+trial group=cross template=gm-medmage foe=@gm-katana-studded
+trial group=cross template=gm-medmage foe=@gm-katana-leather
+trial group=mirror template=gm-tankmage foe=@gm-tankmage
+trial group=cross template=gm-tankmage foe=@gm-alchy
+trial group=cross template=gm-tankmage foe=@gm-tamer foepet=Dragon
+trial group=cross template=gm-tankmage foe=@gm-turtle
+trial group=cross template=gm-tankmage foe=@gm-katana-studded
+trial group=cross template=gm-tankmage foe=@gm-katana-leather
+trial group=mirror template=gm-alchy foe=@gm-alchy
+trial group=cross template=gm-alchy foe=@gm-tamer foepet=Dragon
+trial group=cross template=gm-alchy foe=@gm-turtle
+trial group=cross template=gm-alchy foe=@gm-katana-studded
+trial group=cross template=gm-alchy foe=@gm-katana-leather
+trial group=mirror template=gm-tamer foe=@gm-tamer pet=Dragon foepet=Dragon
+trial group=cross template=gm-tamer foe=@gm-turtle pet=Dragon
+trial group=cross template=gm-tamer foe=@gm-katana-studded pet=Dragon
+trial group=cross template=gm-tamer foe=@gm-katana-leather pet=Dragon
+trial group=mirror template=gm-turtle foe=@gm-turtle
+trial group=cross template=gm-turtle foe=@gm-katana-studded
+trial group=cross template=gm-turtle foe=@gm-katana-leather
+trial group=mirror template=gm-katana-studded foe=@gm-katana-studded
+trial group=cross template=gm-katana-studded foe=@gm-katana-leather
+trial group=mirror template=gm-katana-leather foe=@gm-katana-leather

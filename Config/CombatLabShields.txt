@@ -1,0 +1,57 @@
+# The shield ladder.
+#
+# Off the AoS path a shield is not a strictly-better-with-weight item.
+# BaseShield.OnHit rolls a block at (Parry - 2*AR)/100 and subtracts AR/2 when it
+# lands, so expected absorb is AR*(100-2*AR)/200 -- a parabola peaking at AR 25.
+# An exceptional heater shield is AR 31, past the peak and worth less per hit
+# than a wooden kite shield at AR 20, while a chaos shield at AR 40 blocks one
+# swing in five. Every shield-carrying template in this rig wears the heater.
+#
+# Against archery the absorb is the full AR rather than half, so the ranking may
+# invert versus a bow -- which is why w-HeavyCrossbow is one of the references.
+#
+# sh-* is a Katana chassis, 100/100/25, full plate, Parry 100, identical in every
+# field but the shield. sh-noshield is the zero.
+
+defaults repeat=60 timeout=150 start=9
+
+trial group=shieldladder template=sh-noshield foe=@w-Halberd
+trial group=shieldladder template=sh-noshield foe=@w-Katana
+trial group=shieldladder template=sh-noshield foe=@w-WarHammer
+trial group=shieldladder template=sh-noshield foe=@w-HeavyCrossbow
+trial group=shieldladder template=sh-noshield foe=@gm-mage
+trial group=shieldladder template=sh-buckler foe=@w-Halberd
+trial group=shieldladder template=sh-buckler foe=@w-Katana
+trial group=shieldladder template=sh-buckler foe=@w-WarHammer
+trial group=shieldladder template=sh-buckler foe=@w-HeavyCrossbow
+trial group=shieldladder template=sh-buckler foe=@gm-mage
+trial group=shieldladder template=sh-wooden foe=@w-Halberd
+trial group=shieldladder template=sh-wooden foe=@w-Katana
+trial group=shieldladder template=sh-wooden foe=@w-WarHammer
+trial group=shieldladder template=sh-wooden foe=@w-HeavyCrossbow
+trial group=shieldladder template=sh-wooden foe=@gm-mage
+trial group=shieldladder template=sh-bronze foe=@w-Halberd
+trial group=shieldladder template=sh-bronze foe=@w-Katana
+trial group=shieldladder template=sh-bronze foe=@w-WarHammer
+trial group=shieldladder template=sh-bronze foe=@w-HeavyCrossbow
+trial group=shieldladder template=sh-bronze foe=@gm-mage
+trial group=shieldladder template=sh-metal foe=@w-Halberd
+trial group=shieldladder template=sh-metal foe=@w-Katana
+trial group=shieldladder template=sh-metal foe=@w-WarHammer
+trial group=shieldladder template=sh-metal foe=@w-HeavyCrossbow
+trial group=shieldladder template=sh-metal foe=@gm-mage
+trial group=shieldladder template=sh-woodenkite foe=@w-Halberd
+trial group=shieldladder template=sh-woodenkite foe=@w-Katana
+trial group=shieldladder template=sh-woodenkite foe=@w-WarHammer
+trial group=shieldladder template=sh-woodenkite foe=@w-HeavyCrossbow
+trial group=shieldladder template=sh-woodenkite foe=@gm-mage
+trial group=shieldladder template=sh-metalkite foe=@w-Halberd
+trial group=shieldladder template=sh-metalkite foe=@w-Katana
+trial group=shieldladder template=sh-metalkite foe=@w-WarHammer
+trial group=shieldladder template=sh-metalkite foe=@w-HeavyCrossbow
+trial group=shieldladder template=sh-metalkite foe=@gm-mage
+trial group=shieldladder template=sh-heater foe=@w-Halberd
+trial group=shieldladder template=sh-heater foe=@w-Katana
+trial group=shieldladder template=sh-heater foe=@w-WarHammer
+trial group=shieldladder template=sh-heater foe=@w-HeavyCrossbow
+trial group=shieldladder template=sh-heater foe=@gm-mage

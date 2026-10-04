@@ -1,0 +1,12 @@
+# Control for CombatLabEval.txt: the same gm-katana, the same five opponents,
+# the same timeout, driven by the scripted duel-melee tactic instead of the
+# policy. The T2A matrix cannot serve as this control because it ran at
+# timeout=150 and paired every class against every other, so the only honest
+# comparison is a matched arm.
+defaults repeat=100 timeout=60 start=9
+
+trial group=ctrl template=gm-katana tactic=duel-melee foe=@gm-katana  foetactic=duel-melee
+trial group=ctrl template=gm-katana tactic=duel-melee foe=@gm-archer  foetactic=duel-archer
+trial group=ctrl template=gm-katana tactic=duel-melee foe=@gm-mage    foetactic=duel-mage
+trial group=ctrl template=gm-katana tactic=duel-melee foe=@gm-halberd foetactic=duel-melee
+trial group=ctrl template=gm-katana tactic=duel-melee foe=@gm-macer   foetactic=duel-melee

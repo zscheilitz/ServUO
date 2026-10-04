@@ -1,0 +1,30 @@
+# Does the shield win the fight, or the weapon?
+#
+# Same chassis both sides, same weapon both sides, one holding the heater shield
+# the plate suit comes with and one with it withheld. Anything away from 0.5 here
+# is the shield's price in win rate with every other variable held identical --
+# including the hundred points of Parry that both sides pay for and only one side
+# can use.
+#
+# The fourteen weapons here are the whole one-handed catalogue, taken from the
+# live shard rather than the class files. Layer comes from tiledata for most
+# weapons, so reading the sources says one-handed for spears, staves and every
+# axe, and all of those are two-handed in fact. A two-handed weapon cannot hold
+# the shield, so w- and wns- are the same build and its cell would be a mirror.
+
+defaults repeat=120 timeout=150 start=9
+
+trial group=shield template=w-Broadsword foe=@wns-Broadsword
+trial group=shield template=w-Cutlass foe=@wns-Cutlass
+trial group=shield template=w-Dagger foe=@wns-Dagger
+trial group=shield template=w-Katana foe=@wns-Katana
+trial group=shield template=w-Kryss foe=@wns-Kryss
+trial group=shield template=w-Longsword foe=@wns-Longsword
+trial group=shield template=w-Scimitar foe=@wns-Scimitar
+trial group=shield template=w-VikingSword foe=@wns-VikingSword
+trial group=shield template=w-Mace foe=@wns-Mace
+trial group=shield template=w-Maul foe=@wns-Maul
+trial group=shield template=w-HammerPick foe=@wns-HammerPick
+trial group=shield template=w-WarAxe foe=@wns-WarAxe
+trial group=shield template=w-WarMace foe=@wns-WarMace
+trial group=shield template=w-WarFork foe=@wns-WarFork

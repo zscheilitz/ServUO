@@ -1,0 +1,12 @@
+# Combined arms: does a ranged escort close the kiting hole?
+#
+# Troll alone is pure melee and can be kited for nothing. Lich is a necromage
+# and is the only reason the pull can answer at nine tiles. The question is
+# whether one escort is enough to make kiting the melee half stop being free.
+defaults repeat=5 timeout=240 start=9
+
+matrix group=alone  template=archer tactic=kite foe=Troll,Cyclops,OgreLord
+trial  group=escort template=archer tactic=kite foe=Troll+Lich
+trial  group=escort template=archer tactic=kite foe=Cyclops+Lich
+trial  group=escort template=archer tactic=kite foe=OgreLord+Lich
+trial  group=escort template=archer tactic=kite foe=Troll+Troll+Lich

@@ -1,0 +1,28 @@
+# Does the soft mage lose because it is weak, or because it was played badly?
+#
+# The instrumented run (CombatLabHealSources) measured the mage rotation
+# spending 44 percent of its mana on a Poison this ruleset heals straight
+# through, and dribbling the rest away as four mana Magic Arrows so that it
+# never banked the twenty for an Energy Bolt. Every mage row in the class table
+# was produced by that rotation, so it is kept here as duel-mage-legacy.
+#
+# The first cut of this batch changed both things at once and measured worse:
+# 0.183 down to 0.025 against the same six foes. Two changes, one number, no way
+# to tell which. So the two are crossed here, and the two known bugs that first
+# run exposed -- Mind Blast draining the bar below the banking gate, and
+# meditation rooting the mage while a warrior closed -- are fixed first.
+#
+#   duel-mage-legacy    poison on every lapse, spend mana the instant it exists
+#   duel-mage-nopoison  no poison, still spends on sight
+#   duel-mage-bank      poison, but holds 20 mana for a bolt
+#   duel-mage           neither: no poison, banks to 20
+#   duel-mage-eb        as duel-mage, and Energy Bolt explicitly
+#   duel-mage-ev        fights behind energy vortices
+#   duel-mage-quake     banks to 50 and opens Earthquake, the one T2A damage
+#                       spell Resisting Spells does not touch
+#
+# Foes are the top of the class table plus the tank mage, on default tactics.
+# 2 templates x 7 tactics x 6 foes x 20 = 1680 duels.
+
+defaults repeat=20 timeout=600 start=9
+matrix template=gm-mage,gm-medmage tactic=duel-mage-legacy,duel-mage-nopoison,duel-mage-bank,duel-mage,duel-mage-eb,duel-mage-ev,duel-mage-quake,duel-mage-paramed foe=@gm-macer,@gm-halberd,@gm-poisoner,@gm-katana,@gm-tankmage,@gm-axe

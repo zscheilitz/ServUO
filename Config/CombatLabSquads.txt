@@ -1,0 +1,118 @@
+# Do three dumb macers beat every combination of three?
+#
+# Blue is every multiset of three from a six-class pool (56 squads); red is
+# three macers. Multisets, not permutations: both teams are placed along a
+# symmetric arc by BuildTeam, so squad ORDER is not a variable the arena
+# models and permuting would triple the cost for nothing.
+#
+# Focus fire is left at its default (on). That is not a neutral choice -- it
+# is the whole reason a gang is worth more than the sum of its members, and
+# LabTrial.AssignTargets re-picks the weakest enemy every tick, so a squad
+# collapses onto whoever is nearest death. Turning it off is a separate
+# experiment, not a control.
+#
+# Every member plays its own template default, which after the mage-rotation
+# fix means duel-mage-legacy rather than the rewrite that measured 4-7x worse.
+#
+# The macer mirror (gm-macer x3 vs three macers) is the calibration cell. It
+# should come back at 0.500; the 1v1 table has an unexplained +0.08
+# template-side bias and this is where to see whether gang size inflates it.
+
+defaults repeat=25 timeout=900 start=9
+
+# -- 3v3, red = three macers (56 squads) --------------------------------
+trial group=r3macer template=gm-macer+gm-macer+gm-macer tactic=default foe=@gm-macer count=3
+trial group=r3macer template=gm-macer+gm-macer+gm-poisoner tactic=default foe=@gm-macer count=3
+trial group=r3macer template=gm-macer+gm-macer+gm-mage tactic=default foe=@gm-macer count=3
+trial group=r3macer template=gm-macer+gm-macer+gm-archer tactic=default foe=@gm-macer count=3
+trial group=r3macer template=gm-macer+gm-macer+gm-tankmage tactic=default foe=@gm-macer count=3
+trial group=r3macer template=gm-macer+gm-macer+gm-alchy tactic=default foe=@gm-macer count=3
+trial group=r3macer template=gm-macer+gm-poisoner+gm-poisoner tactic=default foe=@gm-macer count=3
+trial group=r3macer template=gm-macer+gm-poisoner+gm-mage tactic=default foe=@gm-macer count=3
+trial group=r3macer template=gm-macer+gm-poisoner+gm-archer tactic=default foe=@gm-macer count=3
+trial group=r3macer template=gm-macer+gm-poisoner+gm-tankmage tactic=default foe=@gm-macer count=3
+trial group=r3macer template=gm-macer+gm-poisoner+gm-alchy tactic=default foe=@gm-macer count=3
+trial group=r3macer template=gm-macer+gm-mage+gm-mage tactic=default foe=@gm-macer count=3
+trial group=r3macer template=gm-macer+gm-mage+gm-archer tactic=default foe=@gm-macer count=3
+trial group=r3macer template=gm-macer+gm-mage+gm-tankmage tactic=default foe=@gm-macer count=3
+trial group=r3macer template=gm-macer+gm-mage+gm-alchy tactic=default foe=@gm-macer count=3
+trial group=r3macer template=gm-macer+gm-archer+gm-archer tactic=default foe=@gm-macer count=3
+trial group=r3macer template=gm-macer+gm-archer+gm-tankmage tactic=default foe=@gm-macer count=3
+trial group=r3macer template=gm-macer+gm-archer+gm-alchy tactic=default foe=@gm-macer count=3
+trial group=r3macer template=gm-macer+gm-tankmage+gm-tankmage tactic=default foe=@gm-macer count=3
+trial group=r3macer template=gm-macer+gm-tankmage+gm-alchy tactic=default foe=@gm-macer count=3
+trial group=r3macer template=gm-macer+gm-alchy+gm-alchy tactic=default foe=@gm-macer count=3
+trial group=r3macer template=gm-poisoner+gm-poisoner+gm-poisoner tactic=default foe=@gm-macer count=3
+trial group=r3macer template=gm-poisoner+gm-poisoner+gm-mage tactic=default foe=@gm-macer count=3
+trial group=r3macer template=gm-poisoner+gm-poisoner+gm-archer tactic=default foe=@gm-macer count=3
+trial group=r3macer template=gm-poisoner+gm-poisoner+gm-tankmage tactic=default foe=@gm-macer count=3
+trial group=r3macer template=gm-poisoner+gm-poisoner+gm-alchy tactic=default foe=@gm-macer count=3
+trial group=r3macer template=gm-poisoner+gm-mage+gm-mage tactic=default foe=@gm-macer count=3
+trial group=r3macer template=gm-poisoner+gm-mage+gm-archer tactic=default foe=@gm-macer count=3
+trial group=r3macer template=gm-poisoner+gm-mage+gm-tankmage tactic=default foe=@gm-macer count=3
+trial group=r3macer template=gm-poisoner+gm-mage+gm-alchy tactic=default foe=@gm-macer count=3
+trial group=r3macer template=gm-poisoner+gm-archer+gm-archer tactic=default foe=@gm-macer count=3
+trial group=r3macer template=gm-poisoner+gm-archer+gm-tankmage tactic=default foe=@gm-macer count=3
+trial group=r3macer template=gm-poisoner+gm-archer+gm-alchy tactic=default foe=@gm-macer count=3
+trial group=r3macer template=gm-poisoner+gm-tankmage+gm-tankmage tactic=default foe=@gm-macer count=3
+trial group=r3macer template=gm-poisoner+gm-tankmage+gm-alchy tactic=default foe=@gm-macer count=3
+trial group=r3macer template=gm-poisoner+gm-alchy+gm-alchy tactic=default foe=@gm-macer count=3
+trial group=r3macer template=gm-mage+gm-mage+gm-mage tactic=default foe=@gm-macer count=3
+trial group=r3macer template=gm-mage+gm-mage+gm-archer tactic=default foe=@gm-macer count=3
+trial group=r3macer template=gm-mage+gm-mage+gm-tankmage tactic=default foe=@gm-macer count=3
+trial group=r3macer template=gm-mage+gm-mage+gm-alchy tactic=default foe=@gm-macer count=3
+trial group=r3macer template=gm-mage+gm-archer+gm-archer tactic=default foe=@gm-macer count=3
+trial group=r3macer template=gm-mage+gm-archer+gm-tankmage tactic=default foe=@gm-macer count=3
+trial group=r3macer template=gm-mage+gm-archer+gm-alchy tactic=default foe=@gm-macer count=3
+trial group=r3macer template=gm-mage+gm-tankmage+gm-tankmage tactic=default foe=@gm-macer count=3
+trial group=r3macer template=gm-mage+gm-tankmage+gm-alchy tactic=default foe=@gm-macer count=3
+trial group=r3macer template=gm-mage+gm-alchy+gm-alchy tactic=default foe=@gm-macer count=3
+trial group=r3macer template=gm-archer+gm-archer+gm-archer tactic=default foe=@gm-macer count=3
+trial group=r3macer template=gm-archer+gm-archer+gm-tankmage tactic=default foe=@gm-macer count=3
+trial group=r3macer template=gm-archer+gm-archer+gm-alchy tactic=default foe=@gm-macer count=3
+trial group=r3macer template=gm-archer+gm-tankmage+gm-tankmage tactic=default foe=@gm-macer count=3
+trial group=r3macer template=gm-archer+gm-tankmage+gm-alchy tactic=default foe=@gm-macer count=3
+trial group=r3macer template=gm-archer+gm-alchy+gm-alchy tactic=default foe=@gm-macer count=3
+trial group=r3macer template=gm-tankmage+gm-tankmage+gm-tankmage tactic=default foe=@gm-macer count=3
+trial group=r3macer template=gm-tankmage+gm-tankmage+gm-alchy tactic=default foe=@gm-macer count=3
+trial group=r3macer template=gm-tankmage+gm-alchy+gm-alchy tactic=default foe=@gm-macer count=3
+trial group=r3macer template=gm-alchy+gm-alchy+gm-alchy tactic=default foe=@gm-macer count=3
+
+# -- 3v3, red = three poisoners: is 'beats macers' the same as 'good'? ----
+trial group=r3pois template=gm-macer+gm-macer+gm-macer tactic=default foe=@gm-poisoner count=3
+trial group=r3pois template=gm-poisoner+gm-poisoner+gm-poisoner tactic=default foe=@gm-poisoner count=3
+trial group=r3pois template=gm-mage+gm-mage+gm-mage tactic=default foe=@gm-poisoner count=3
+trial group=r3pois template=gm-archer+gm-archer+gm-archer tactic=default foe=@gm-poisoner count=3
+trial group=r3pois template=gm-tankmage+gm-tankmage+gm-tankmage tactic=default foe=@gm-poisoner count=3
+trial group=r3pois template=gm-alchy+gm-alchy+gm-alchy tactic=default foe=@gm-poisoner count=3
+
+# -- 2v2, red = two macers (21 squads) -----------------------------------
+trial group=r2macer template=gm-macer+gm-macer tactic=default foe=@gm-macer count=2
+trial group=r2macer template=gm-macer+gm-poisoner tactic=default foe=@gm-macer count=2
+trial group=r2macer template=gm-macer+gm-mage tactic=default foe=@gm-macer count=2
+trial group=r2macer template=gm-macer+gm-archer tactic=default foe=@gm-macer count=2
+trial group=r2macer template=gm-macer+gm-tankmage tactic=default foe=@gm-macer count=2
+trial group=r2macer template=gm-macer+gm-alchy tactic=default foe=@gm-macer count=2
+trial group=r2macer template=gm-poisoner+gm-poisoner tactic=default foe=@gm-macer count=2
+trial group=r2macer template=gm-poisoner+gm-mage tactic=default foe=@gm-macer count=2
+trial group=r2macer template=gm-poisoner+gm-archer tactic=default foe=@gm-macer count=2
+trial group=r2macer template=gm-poisoner+gm-tankmage tactic=default foe=@gm-macer count=2
+trial group=r2macer template=gm-poisoner+gm-alchy tactic=default foe=@gm-macer count=2
+trial group=r2macer template=gm-mage+gm-mage tactic=default foe=@gm-macer count=2
+trial group=r2macer template=gm-mage+gm-archer tactic=default foe=@gm-macer count=2
+trial group=r2macer template=gm-mage+gm-tankmage tactic=default foe=@gm-macer count=2
+trial group=r2macer template=gm-mage+gm-alchy tactic=default foe=@gm-macer count=2
+trial group=r2macer template=gm-archer+gm-archer tactic=default foe=@gm-macer count=2
+trial group=r2macer template=gm-archer+gm-tankmage tactic=default foe=@gm-macer count=2
+trial group=r2macer template=gm-archer+gm-alchy tactic=default foe=@gm-macer count=2
+trial group=r2macer template=gm-tankmage+gm-tankmage tactic=default foe=@gm-macer count=2
+trial group=r2macer template=gm-tankmage+gm-alchy tactic=default foe=@gm-macer count=2
+trial group=r2macer template=gm-alchy+gm-alchy tactic=default foe=@gm-macer count=2
+
+# -- 1v1 controls: the same pool one-on-one, to anchor the gang numbers ---
+trial group=r1macer template=gm-macer tactic=default foe=@gm-macer count=1
+trial group=r1macer template=gm-poisoner tactic=default foe=@gm-macer count=1
+trial group=r1macer template=gm-mage tactic=default foe=@gm-macer count=1
+trial group=r1macer template=gm-archer tactic=default foe=@gm-macer count=1
+trial group=r1macer template=gm-tankmage tactic=default foe=@gm-macer count=1
+trial group=r1macer template=gm-alchy tactic=default foe=@gm-macer count=1

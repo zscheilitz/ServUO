@@ -1,0 +1,26 @@
+# Is gm-tankmage a broken build, or a broken tactic?
+#
+# The matrix put it at a 0.008 decided win rate -- 1 win in 200 fights -- with the
+# highest incoming damage of any class (209) and a 15% landed-swing rate against
+# 39% for every other melee build. Those two numbers disagree about the cause, so
+# this runs the same build under duel-melee, which is known good on gm-katana.
+#
+# If it still loses, the archetype is genuinely unviable on this shard. If it
+# stops losing, the matrix row was measuring duel-tankmage, not the tankmage.
+
+defaults repeat=50 timeout=150 start=9
+
+trial group=control template=gm-tankmage tactic=duel-melee foe=@gm-katana
+trial group=control template=gm-tankmage tactic=duel-melee foe=@gm-axe
+trial group=control template=gm-tankmage tactic=duel-melee foe=@gm-halberd
+trial group=control template=gm-tankmage tactic=duel-melee foe=@gm-macer
+trial group=control template=gm-tankmage tactic=duel-melee foe=@gm-fencer
+trial group=control template=gm-tankmage tactic=duel-melee foe=@gm-poisoner
+trial group=control template=gm-tankmage tactic=duel-melee foe=@gm-archer
+trial group=control template=gm-tankmage tactic=duel-melee foe=@gm-bowman
+trial group=control template=gm-tankmage tactic=duel-melee foe=@gm-mage
+trial group=control template=gm-tankmage tactic=duel-melee foe=@gm-mage-str
+trial group=control template=gm-tankmage tactic=duel-melee foe=@gm-medmage
+trial group=control template=gm-tankmage tactic=duel-melee foe=@gm-alchy
+trial group=control template=gm-tankmage tactic=duel-melee foe=@gm-tamer
+trial group=control template=gm-tankmage tactic=duel-melee foe=@gm-turtle

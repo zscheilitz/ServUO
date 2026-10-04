@@ -56,6 +56,9 @@ namespace Server.Regions
 			}
 		}
 
+		/// <summary>Whom the guards answer for; null is everyone. Custom/Combat/RlWorld sets it to players only (GuardsAnswer=players).</summary>
+		public static Func<Mobile, bool> Filter { get; set; }
+
 		[CommandProperty(AccessLevel.GameMaster)]
 		public bool Disabled { get { return m_Disabled; } set { m_Disabled = value; } }
 
@@ -240,6 +243,12 @@ namespace Server.Regions
 		public void CheckGuardCandidate(Mobile m, bool autoCallGuards)
 		{
 			if (IsDisabled())
+			{
+				return;
+			}
+
+			// Custom/Combat/RlWorld: whom the guards answer for.
+			if (Filter != null && !Filter(m))
 			{
 				return;
 			}
