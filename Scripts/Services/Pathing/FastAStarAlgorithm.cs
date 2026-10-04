@@ -32,6 +32,19 @@ namespace Server.PathAlgorithms.FastAStar
         // g is accumulated in units of StepCost rather than 1, so Heuristic has room
         // to carry a sub-step z term as a tie-break without becoming inadmissible.
         private const int StepCost = 10;
+
+        /// <summary>
+        /// Weighted A*: the heuristic is scaled by HeuristicWeight/StepCost, so 10 is
+        /// plain admissible A* and 12 is eps=1.2.
+        ///
+        /// An admissible heuristic explores far more nodes than the old inadmissible
+        /// one did, and this runs on the game loop, so some greed is worth buying back.
+        /// Weighted A* is the principled way to do it: the returned path is at most
+        /// eps times optimal, versus the unbounded error of the original squared
+        /// Euclidean form. Tunable at runtime so a shard can measure its own terrain
+        /// rather than inherit this guess.
+        /// </summary>
+        public static int HeuristicWeight = 12;
         private const int AreaSize = 38;
         private const int NodeCount = AreaSize * AreaSize * PlaneCount;
         private const int PlaneOffset = 128;
@@ -53,7 +66,7 @@ namespace Server.PathAlgorithms.FastAStar
             // all but greedy best-first search: it beelined at the goal, dived into
             // dead ends, and returned paths measured at up to 2.18x the straight-line
             // distance. Chebyshev is both admissible and on the same scale as g.
-            return (Math.Max(x, y) * StepCost) + Math.Min(z, StepCost - 1);
+            return (Math.Max(x, y) * HeuristicWeight) + Math.Min(z, StepCost - 1);
         }
 
         public override bool CheckCondition(IPoint3D p, Map map, Point3D start, Point3D goal)
