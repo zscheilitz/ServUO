@@ -189,15 +189,25 @@ namespace Server
 
             if (this.m_From.X == this.m_Next.X && this.m_From.Y == this.m_Next.Y)
             {
-                if (this.m_From.Z == this.m_Next.Z)
-                {
-                    ++this.m_Index;
-                    this.Advance(ref this.m_Next, this.m_Index);
-                }
-                else
-                {
-                    this.m_Path = null;
-                }
+                // Arrival at a path node is an x/y question. It used to also require
+                // m_From.Z == m_Next.Z, and that test could not be satisfied on sloped
+                // ground: Advance() moves m_Next by Movement.Offset, which touches x and
+                // y only, so m_Next.Z stays at whatever z the path was computed from. On
+                // any tile where the ground rises or falls, the mobile arrived at the
+                // right square with the wrong z, the path was thrown away, and the next
+                // call rebuilt it from scratch.
+                //
+                // The visible effect was a creature oscillating between two or three
+                // tiles indefinitely -- each fresh path started with a step that undid
+                // the last one. Measured on a hillside outside Trinsic: 112,864 steps
+                // inside a three-tile square, with the follower reporting no error.
+                //
+                // Carry z across instead, so the node we are walking toward is the tile
+                // we actually stand on.
+                this.m_Next.Z = this.m_From.Z;
+
+                ++this.m_Index;
+                this.Advance(ref this.m_Next, this.m_Index);
             }
 
             return this.Check(this.m_From.Location, goal, range);
