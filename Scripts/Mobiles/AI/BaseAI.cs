@@ -887,6 +887,16 @@ namespace Server.Mobiles
 				return false;
 			}
 
+			// Every decision this creature makes draws from its own stream, so two
+			// creatures thinking in the same tick cannot shift each other's rolls.
+			using (m_Mobile.UsingRandom())
+			{
+				return ThinkCore();
+			}
+		}
+
+		protected virtual bool ThinkCore()
+		{
 			if (CheckCharming())
 				return true;
 

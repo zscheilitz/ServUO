@@ -1844,6 +1844,65 @@ namespace Server
 			return String.Format("0x{0:X} \"{1}\"", m_Serial.Value, Name);
 		}
 
+		#region Per-actor RNG
+
+		private ActorRandom m_Random;
+
+		/// <summary>
+		///     This character's private random stream, created on first use.
+		///
+		///     Exists so that concurrent fights cannot perturb one another. A single global
+		///     generator is drawn from in whatever order the scheduler happens to produce,
+		///     so two arenas running side by side interleave their draws differently every
+		///     run; with a stream per character, the sequence one character sees depends
+		///     only on what that character did.
+		///
+		///     Seeded from the serial by default, which is stable within a run. Call
+		///     <see cref="SeedRandom" /> to pin it to something stable across runs -- a
+		///     trial ordinal, say -- when the point is to replay a fight rather than merely
+		///     to isolate it.
+		/// </summary>
+		public ActorRandom RandomStream
+		{
+			get
+			{
+				if (m_Random == null)
+				{
+					m_Random = new ActorRandom(RandomImpl.WorldSeed ^ m_Serial.Value);
+				}
+
+				return m_Random;
+			}
+		}
+
+		/// <summary>Replace this character's stream with one seeded to <paramref name="seed" />.</summary>
+		public void SeedRandom(int seed)
+		{
+			m_Random = new ActorRandom(seed) { Luck = m_Random != null ? m_Random.Luck : 0.0 };
+		}
+
+		/// <summary>
+		///     Signed luck for this character: negative cursed, 0 fair, positive blessed.
+		///
+		///     Only bites on draws whose direction a call site has declared with
+		///     RandomImpl.Favoring -- see <see cref="Server.Favor" /> for why a generator
+		///     cannot work that out for itself. Hook a spell, a vice, or an item to this.
+		/// </summary>
+		[CommandProperty(AccessLevel.GameMaster)]
+		public double LuckBias
+		{
+			get { return RandomStream.Luck; }
+			set { RandomStream.Luck = value; }
+		}
+
+		/// <summary>Draw from this character's stream for the duration of the scope.</summary>
+		public RandomImpl.ActorScope UsingRandom()
+		{
+			return RandomImpl.Using(RandomStream);
+		}
+
+		#endregion
+
 		public long NextActionTime { get; set; }
 
 		public long NextActionMessage { get { return m_NextActionMessage; } set { m_NextActionMessage = value; } }
@@ -2051,6 +2110,18 @@ namespace Server
 			}
 
 			protected override void OnTick()
+			{
+				// The swinging character's own stream, for everything the swing reaches:
+				// hit chance, damage roll, resist, procs. Wrapping here rather than inside
+				// BaseWeapon covers every weapon implementation at once, and it is the
+				// boundary where "whose action is this" is still unambiguous.
+				using (m_Mobile.UsingRandom())
+				{
+					Swing();
+				}
+			}
+
+			private void Swing()
 			{
 				if (Core.TickCount - m_Mobile.m_NextCombatTime >= 0)
 				{
