@@ -1,0 +1,52 @@
+# t-world-20d
+
+The combat policy this branch ships, and the one on the live shard it was
+built for since 2026-10-01. `Config/RlWorld.cfg` points `Model=` at the
+`policy.rlnet` beside this file; `model.zip` is the Stable-Baselines3
+checkpoint the export came from, for a warm start (`ml/RETRAINING.md`).
+
+| | |
+|---|---|
+| Protocol | 20 (`ml/uoduel/protocol.py`: `PROTOCOL_VERSION = 20`) |
+| Observation | 237 fields |
+| Actions | 73 verbs, masked by legality |
+| Net | MaskablePPO (sb3-contrib), MLP 128 x 128, tanh |
+| Export | `rlnet-1` (`ml/export_policy.py`): JSON header, then float32 weights, 414 KB |
+| Trained | 2026-09-29 .. 10-01, 40M steps from `t-world-20c`, which was 40M from `t-world-20b`, 160M from the incumbent `t-world-c`; the lineage runs back through `t-world-b` (protocol 17) to `t-party-d` (protocol 16) |
+| Diet | the mixed diet: duel and party batches on arena labs beside live-world copies with the motive deal and the time cost (`ml/world/PROTOCOL-20.md`, "The run" and "Stage D") |
+| Reward | protocol 19's ledger (terminals weighed by allies fallen and enemies killed) plus stage D's heal credit (a heal on an ally pays the share it restored, survive-weighted) |
+
+## What it measured
+
+Arena bars, 1500 trials each against the fifteen scripted foes, argmax
+(`ml/world/PROTOCOL-20.md`, stage D table; W/L/T):
+
+| bar | t-world-c (incumbent) | t-world-20d |
+|---|---|---|
+| Mage | 831 / 515 / 150 | 842 / 387 / 270 |
+| Halberd | 807 / 303 / 390 | 747 / 324 / 429 |
+| OpenAll | 1039 / 162 / 299 | 1152 / 121 / 227 |
+| OpenDumpStr | 403 / 687 / 408 | 756 / 454 / 290 |
+| the four, wins | 3080 | 3497 |
+
+Fresh-world round (eight-minute windows on live-world copies, both arms the
+same round): with the scaffold 46% real fights, 8.9 blows a fight, 35%
+stand-offs over 1,216 fights, against the incumbent's 53%, 10.2, 31% over
+579; alone (no tilt, no mask) 35% / 6.3 / 45% against 34% / 5.2 / 51%. It
+drives a busier world than the incumbent, at a slightly lower ratio.
+Measured again a week later on a fresh shard: HalberdEvalAll 60.5%,
+PartyMid 39.0% (`Scripts/Custom/Combat/DESIGN-scene-encoder.md`).
+
+Known weaknesses, measured: self-heals on a whole body (0.8% of decisions
+against the incumbent's 0.25%); a mage party loses to a melee party of
+scripted katanas or macers; the stand-off share rises with every
+world-heavy stage. Every candidate trained after it, from scratch or
+warm, lost to it head to head until the fine-tune recipe in
+`ml/RETRAINING.md` was found.
+
+## Loading an older or newer policy
+
+`RlNet` reads a policy whose observation is narrower than the shard's off
+the front of the observation (appended fields are never reordered), so a
+protocol bump on the shard does not strand this file. A policy wider than
+the shard's observation is refused.
