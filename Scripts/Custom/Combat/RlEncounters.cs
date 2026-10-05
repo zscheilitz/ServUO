@@ -233,7 +233,8 @@ namespace Server.Custom.Combat
                 return null;
             }
 
-            spec.Hostile.Side = key + ":a";
+            // No colon in a side key either: fights.csv writes side:count.
+            spec.Hostile.Side = key + "/a";
             spec.Hostile.Team = TeamBase + 2 * slot;
             spec.Hostile.Hostile = true;
 
@@ -268,7 +269,7 @@ namespace Server.Custom.Combat
                 }
                 else
                 {
-                    half.Side = key + ":b";
+                    half.Side = key + "/b";
                     half.Team = TeamBase + 2 * slot + 1;
                     half.Hostile = true;
                 }
