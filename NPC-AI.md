@@ -123,11 +123,13 @@ real (three blows or more), 35% end as stand-offs.
   `Patrol1..16`, `Encounter1..32`, `AggroArea`).
 - The policy knows T2A's rules as the shard it was trained on had them;
   a later era changes the game under it (`ml/RETRAINING.md`, "If the rules
-  change"). That shard also carries the pre-AoS combat fixes on the fork's
-  `fix/pre-aos-combat` branch (hit points from strength before UOTD, single
-  armour absorption, the anatomy and lumberjack bonuses from their own
-  publishes), which this stack does not include; the duels differ slightly
-  without them.
+  change"). The five pre-AoS combat fixes that shard carries sit under this
+  branch (`fix/pre-aos-combat`'s commits: single armour absorption, hit
+  points from strength before UOTD, the anatomy, lumberjack and alchemy
+  bonuses from their own publishes). The armour one is not optional: stock
+  pub57 absorbs a worn suit twice before AoS, and on the first T2A boot
+  without it every one of 400 halberd duels timed out, scripted duellists
+  included.
 - `RlPace` reads SpeedInfo's classic speed table by reflection; a rename
   upstream degrades it silently to the stock stride.
 - Two stubs differ from the shard this came from: bandaging is locked
@@ -145,6 +147,6 @@ The stack is four branches, each a prefix of the next:
 `fix/pathfinding-heuristic` (three core pathing fixes, PR-shaped on their own),
 `feat/virtual-clock` (the clock behind `Core.TickCount`, PR-shaped),
 `feat/pathing` (the module and three BaseAI hunks), `feat/combat-ai` (the
-rest). The module folders keep the paths and namespaces of the shard they
+pre-AoS combat fixes, then the rest). The module folders keep the paths and namespaces of the shard they
 were built on, so a sync is a file copy; a move to `Scripts/Services/<Feature>`
 with a `ReadMe.txt` is mechanical if a maintainer asks.
