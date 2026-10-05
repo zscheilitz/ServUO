@@ -56,7 +56,10 @@ scripted melee bodies hit a third harder than the policy ever saw and it
 reads 12% against them where the shard reads about 50%.
 
 With all three keys off the bars still do not reproduce on this branch (the
-400-trial `CombatLabHalberdEval`: policy 10%, scripted halberd 20%), because
+1500-trial `CombatLabHalberdEvalAll`: policy 428 W / 762 L / 310 T against
+the shard's 747 / 324 / 429, the scripted control 768 wins against about
+1055; the 400-trial melee-only `CombatLabHalberdEval`: policy 10%, scripted
+halberd 20%), because
 the training shard's remaining combat rules live in modules this branch does
 not carry: a drunk potion costs a swing, potions intoxicate, running in
 armour costs stamina, thrown potions are throttled. The numbers above are the

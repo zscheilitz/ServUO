@@ -123,7 +123,12 @@ duels and 77% of open-build duels; in a fresh live world with the scaffold
 **Measured on this branch** (2026-10-04, the three `Combat.cfg` keys off,
 `Config/CombatLabHalberdEval.txt`, 100 duels a cell): the scripted halberd
 wins 20% against the four scripted melee bodies and the policy 10%; the
-mirror reads 50/42 for the script and 31/54 for the policy. On a live-world
+mirror reads 50/42 for the script and 31/54 for the policy. On the fleet's
+own bar, `CombatLabHalberdEvalAll.txt` (1500 trials, fifteen foes), the
+scripted halberd reads 768 W / 565 L / 167 T here against about 1055 wins
+on the shard, and the policy 428 W / 762 L / 310 T against 747 / 324 / 429:
+it still owns the casters, the tamer and the turtle (67-71 of 100) and
+loses the melee bodies it beats at home. On a live-world
 copy over ten minutes of fast clock the world layer read 753 fights, 83% of
 them real, 21% stand-offs. **The duel bars do not travel.** The shard's
 duels run under rules this branch does not carry because they belong to
