@@ -55,6 +55,13 @@ not resolve inside the lab's 150-second clock; with the bonuses on, the
 scripted melee bodies hit a third harder than the policy ever saw and it
 reads 12% against them where the shard reads about 50%.
 
+With all three keys off the bars still do not reproduce on this branch (the
+400-trial `CombatLabHalberdEval`: policy 10%, scripted halberd 20%), because
+the training shard's remaining combat rules live in modules this branch does
+not carry: a drunk potion costs a swing, potions intoxicate, running in
+armour costs stamina, thrown potions are throttled. The numbers above are the
+shard's; `NPC-AI.md` names the rules.
+
 ## Loading an older or newer policy
 
 `RlNet` reads a policy whose observation is narrower than the shard's off

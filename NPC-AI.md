@@ -115,10 +115,26 @@ outweighed. `GuardsAnswer=players` keeps the town guards out of monster
 fights at the gate. `AggroArea` sorts tribes onto teams in the country round
 Britain; `aggro area all` widens it.
 
-**Measured** (`ml/models/t-world-20d/MODEL.md`): against the fifteen scripted
-duellists the policy wins 56% of 1500 halberd duels and 77% of open-build
-duels; in a fresh live world with the scaffold 46% of fights it opens are
-real (three blows or more), 35% end as stand-offs.
+**Measured on the shard it was trained on** (`ml/models/t-world-20d/MODEL.md`):
+against the fifteen scripted duellists the policy wins 56% of 1500 halberd
+duels and 77% of open-build duels; in a fresh live world with the scaffold
+46% of fights it opens are real (three blows or more), 35% end as stand-offs.
+
+**Measured on this branch** (2026-10-04, the three `Combat.cfg` keys off,
+`Config/CombatLabHalberdEval.txt`, 100 duels a cell): the scripted halberd
+wins 20% against the four scripted melee bodies and the policy 10%; the
+mirror reads 50/42 for the script and 31/54 for the policy. On a live-world
+copy over ten minutes of fast clock the world layer read 753 fights, 83% of
+them real, 21% stand-offs. **The duel bars do not travel.** The shard's
+duels run under rules this branch does not carry because they belong to
+other modules of that shard: a drunk potion costs a swing
+(`Custom/Healing/PotionCost`), potions intoxicate and the drunk fight worse
+(`Custom/Healing/Drunkenness`), running in armour costs stamina and
+stamina drives the pre-AoS swing (`Custom/Movement/ArmourFatigue`), thrown
+potions are throttled (`Custom/Ruleset/ThrownPotions`). The scripted
+duellists here drink eight potions a fight for free; the policy learned on
+a shard where that was ruinous. To get the shard's numbers, port those
+rules or retrain on these (`ml/RETRAINING.md`).
 
 ## Limits, honestly
 

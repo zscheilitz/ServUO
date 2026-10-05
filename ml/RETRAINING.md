@@ -137,6 +137,12 @@ return sits near zero whatever the policy learns):
   checkpoints, with three or more seeds per cell; two seeds and one cell
   produced four conclusions that were withdrawn.
 
+On this branch the shipped bars do not reproduce (see `NPC-AI.md`, "Measured
+on this branch"): the training shard's potion, intoxication and armour-fatigue
+rules are not here. A candidate trained here is read against bars run here,
+with the shipped model re-barred on the same tree as the control; the shard's
+numbers in `ml/HISTORY.md` are not the baseline for this tree.
+
 Deploy when the candidate beats the incumbent on the round without losing
 the duel bars. Every ledger-era candidate that trained on world labs alone
 lost the duels; every world-heavy net opened more fights and finished fewer.
