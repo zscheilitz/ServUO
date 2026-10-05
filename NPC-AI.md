@@ -25,8 +25,12 @@ the measurement discipline, `ml/RETRAINING.md` how to make a new policy.
    The branch sets `Config/Expansion.cfg` to **T2A**: the policy, the lab's
    templates and its crafted gear are The Second Age's rules, and under a
    later era (upstream's default is EJ) the policy fights a game it never saw
-   -- measured: 2 wins in 400 halberd duels under EJ against roughly 230
-   under T2A.
+   -- measured: 2 wins in 400 halberd duels under EJ. One more rule is a
+   config key, `Config/Combat.cfg`: stock halves a pre-AoS weapon hit on a
+   player (the era's own rule), the training shard does not, and with the
+   halving on a grandmaster melee duel in a crafted suit does not resolve
+   inside the lab's clock (399 of 400 scripted duels timed out). The default
+   is stock; `PreAosPlayerDamageHalved=false` reproduces the shard's bars.
 2. Point the server at a client install if it does not find one:
    `Config/_DEBUG.cfg` with `DataPath.CustomPath=...` and boot with `-debug`
    (`Config/_README.md`). `Data/Binary/Bounds.bin` is not shipped; the boot
@@ -129,7 +133,9 @@ real (three blows or more), 35% end as stand-offs.
   bonuses from their own publishes). The armour one is not optional: stock
   pub57 absorbs a worn suit twice before AoS, and on the first T2A boot
   without it every one of 400 halberd duels timed out, scripted duellists
-  included.
+  included. The pre-AoS player damage halving, which the training shard
+  removed against the publish notes (its ruleset calls the decision pending),
+  stays on here and is a key in `Config/Combat.cfg`.
 - `RlPace` reads SpeedInfo's classic speed table by reflection; a rename
   upstream degrades it silently to the stock stride.
 - Two stubs differ from the shard this came from: bandaging is locked

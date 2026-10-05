@@ -44,6 +44,15 @@ world-heavy stage. Every candidate trained after it, from scratch or
 warm, lost to it head to head until the fine-tune recipe in
 `ml/RETRAINING.md` was found.
 
+## The rules it was measured under
+
+T2A, with the pre-AoS combat fixes under this branch and **without** the
+pre-AoS player damage halving (`Config/Combat.cfg PreAosPlayerDamageHalved=false`;
+the training shard removed it, its ruleset calls the decision pending). With
+the halving on, which is stock and the era's rule, a grandmaster melee duel in
+a crafted suit does not resolve inside the lab's 150-second clock, so the bars
+above read as timeouts rather than wins.
+
 ## Loading an older or newer policy
 
 `RlNet` reads a policy whose observation is narrower than the shard's off

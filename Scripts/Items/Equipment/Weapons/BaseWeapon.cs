@@ -3923,7 +3923,8 @@ namespace Server.Items
 			int damage = (int)ScaleDamageOld(attacker, GetBaseDamage(attacker), true);
 
 			// pre-AOS, halve damage if the defender is a player or the attacker is not a player
-			if (defender is PlayerMobile || !(attacker is PlayerMobile))
+			// (Config/Combat.cfg PreAosPlayerDamageHalved; stock is on)
+			if (Server.Custom.Combat.CombatRules.PreAosPlayerDamageHalved && (defender is PlayerMobile || !(attacker is PlayerMobile)))
 			{
 				damage = (int)(damage / 2.0);
 			}
