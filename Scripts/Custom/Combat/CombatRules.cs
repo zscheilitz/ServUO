@@ -18,9 +18,21 @@ namespace Server.Custom.Combat
         /// </summary>
         public static bool PreAosPlayerDamageHalved { get; set; }
 
+        /// <summary>
+        /// The anatomy damage bonus (1% per 5 points before AoS, +10% at grandmaster
+        /// from UOTD) and the lumberjacking bonus on axes (1% per 4 points before
+        /// UOTD, per 5 from it, +10% at grandmaster). Both are the era's; the shard
+        /// the policy was trained on removed them (additive bonuses on an uncapped
+        /// roll), so its bars assume them off.
+        /// </summary>
+        public static bool AnatomyDamageBonus { get; set; }
+        public static bool LumberjackDamageBonus { get; set; }
+
         public static void Configure()
         {
             PreAosPlayerDamageHalved = Config.Get("Combat.PreAosPlayerDamageHalved", true);
+            AnatomyDamageBonus = Config.Get("Combat.AnatomyDamageBonus", true);
+            LumberjackDamageBonus = Config.Get("Combat.LumberjackDamageBonus", true);
         }
     }
 }

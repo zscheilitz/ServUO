@@ -3857,12 +3857,16 @@ namespace Server.Items
             * : 1% bonus for every 5 points of anatomy
             * : +10% bonus at Grandmaster or higher, from Publish 13 (UOTD)
             */
-			double anatomyValue = attacker.Skills[SkillName.Anatomy].Value;
-			modifiers += ((anatomyValue / 5.0) / 100.0);
-
-			if (anatomyValue >= 100.0 && Core.UOTD)
+			// (Config/Combat.cfg AnatomyDamageBonus; stock is on)
+			if (Server.Custom.Combat.CombatRules.AnatomyDamageBonus)
 			{
-				modifiers += 0.1;
+				double anatomyValue = attacker.Skills[SkillName.Anatomy].Value;
+				modifiers += ((anatomyValue / 5.0) / 100.0);
+
+				if (anatomyValue >= 100.0 && Core.UOTD)
+				{
+					modifiers += 0.1;
+				}
 			}
 
 			/* Compute lumberjacking bonus
@@ -3871,7 +3875,8 @@ namespace Server.Items
             * : +10% bonus at Grandmaster or higher
             */
 
-			if (Type == WeaponType.Axe)
+			// (Config/Combat.cfg LumberjackDamageBonus; stock is on)
+			if (Type == WeaponType.Axe && Server.Custom.Combat.CombatRules.LumberjackDamageBonus)
 			{
 				double lumberValue = Math.Min(attacker.Skills[SkillName.Lumberjacking].Value, 100.0);
 

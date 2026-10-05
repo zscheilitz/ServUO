@@ -31,7 +31,7 @@ on its own ports with its own `Saves/` and `Logs/`:
 | `RlWorld.Model` | empty | empty (the trainer drives) |
 | `RlWorld.MotiveWeight` / `Compel` | - | as it will be deployed (4 / `true`) |
 | `RlEncounters.Enabled` | `false` | as wished |
-| `Combat.PreAosPlayerDamageHalved` | `false` (the shard's rule; on stock the duels do not resolve) | `false` |
+| `Combat.PreAosPlayerDamageHalved`, `AnatomyDamageBonus`, `LumberjackDamageBonus` | `false` (the shard's rules; on stock the duels do not resolve, and the melee scripts hit a third harder) | `false` |
 | `Expansion.CurrentExpansion` | `T2A` | `T2A` |
 
 Put the overrides in `Config/_DEBUG.cfg` and boot with `-debug`, or edit the

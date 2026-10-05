@@ -47,11 +47,13 @@ warm, lost to it head to head until the fine-tune recipe in
 ## The rules it was measured under
 
 T2A, with the pre-AoS combat fixes under this branch and **without** the
-pre-AoS player damage halving (`Config/Combat.cfg PreAosPlayerDamageHalved=false`;
-the training shard removed it, its ruleset calls the decision pending). With
-the halving on, which is stock and the era's rule, a grandmaster melee duel in
-a crafted suit does not resolve inside the lab's 150-second clock, so the bars
-above read as timeouts rather than wins.
+pre-AoS player damage halving, the anatomy damage bonus or the lumberjacking
+bonus on axes (`Config/Combat.cfg`, all three false; the training shard
+removed them, its ruleset records the departure). With the halving on, which
+is stock and the era's rule, a grandmaster melee duel in a crafted suit does
+not resolve inside the lab's 150-second clock; with the bonuses on, the
+scripted melee bodies hit a third harder than the policy ever saw and it
+reads 12% against them where the shard reads about 50%.
 
 ## Loading an older or newer policy
 
