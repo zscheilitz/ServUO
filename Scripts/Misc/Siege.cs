@@ -471,8 +471,10 @@ namespace Server
 
 		public static bool CanBlessItem(PlayerMobile pm, Item item)
 		{
-			return (pm.Items.Contains(item) || (pm.Backpack != null && pm.Backpack.Items.Contains(item)) && !item.Stackable &&
-					(item is BaseArmor || item is BaseJewel || item is BaseClothing || item is BaseWeapon));
+			// Worn or in the pack, and then of a blessable kind. Without the parentheses the
+			// type test bound only to the pack, so anything worn passed: a spellbook, a torch.
+			return (pm.Items.Contains(item) || (pm.Backpack != null && pm.Backpack.Items.Contains(item))) && !item.Stackable &&
+					(item is BaseArmor || item is BaseJewel || item is BaseClothing || item is BaseWeapon);
 		}
 
 		public static void CheckUsesRemaining(Mobile from, Item item)
