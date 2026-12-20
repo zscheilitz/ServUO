@@ -25,6 +25,15 @@ namespace Server.Spells.Fourth
 
         public bool NoSkillRequirement { get { return (Core.SE && (m_Book != null || m_AuctionMap != null || m_SearchMap != null)) || TransformationSpellHelper.UnderTransformation(Caster, typeof(WraithFormSpell)); } }
 
+        /// <summary>
+        /// Whether recall refuses a criminal and a player's aggressor. Both came with
+        /// Renaissance: Publish 5, "the Renaissance Publish" of 27 April 2000 ("You will not
+        /// be able to recall if you are an aggressor to another player or the pet/creature
+        /// of another player"), and its Update 6 of 22 June 2000 ("You will not be able to
+        /// recall while you are a criminal"). Before them a criminal or a fighter could recall.
+        /// </summary>
+        public static bool RefusesFugitives { get { return Core.UOR; } }
+
         public RecallSpell(Mobile caster, Item scroll)
             : this(caster, scroll, null, null)
         {
@@ -110,12 +119,12 @@ namespace Server.Spells.Fourth
                 Caster.SendLocalizedMessage(1061632); // You can't do that while carrying the sigil.
                 return false;
             }
-            else if (Caster.Criminal)
+            else if (RefusesFugitives && Caster.Criminal)
             {
                 Caster.SendLocalizedMessage(1005561, "", 0x22); // Thou'rt a criminal and cannot escape so easily.
                 return false;
             }
-            else if (SpellHelper.CheckCombat(Caster))
+            else if (RefusesFugitives && SpellHelper.CheckCombat(Caster))
             {
                 Caster.SendLocalizedMessage(1005564, "", 0x22); // Wouldst thou flee during the heat of battle??
                 return false;
@@ -173,11 +182,11 @@ namespace Server.Spells.Fourth
             {
                 Caster.SendLocalizedMessage(1019004); // You are not allowed to travel there.
             }
-            else if (Caster.Criminal)
+            else if (RefusesFugitives && Caster.Criminal)
             {
                 Caster.SendLocalizedMessage(1005561, "", 0x22); // Thou'rt a criminal and cannot escape so easily.
             }
-            else if (SpellHelper.CheckCombat(Caster))
+            else if (RefusesFugitives && SpellHelper.CheckCombat(Caster))
             {
                 Caster.SendLocalizedMessage(1005564, "", 0x22); // Wouldst thou flee during the heat of battle??
             }
