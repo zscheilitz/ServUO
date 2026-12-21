@@ -2150,7 +2150,17 @@ namespace Server.Multis
                 !item.Visible ||
                 item is Corpse ||
                 IsComponentItem((IEntity)item) ||
-                item is EffectItem;
+                item is EffectItem ||
+                IsWaterPiece(item, p);
+        }
+
+        /// <summary>
+        /// A piece of water laid on the sea by the decoration (Data/Decoration/Britannia/patches.cfg).
+        /// CanFit has already asked the map for water under every tile of the hull.
+        /// </summary>
+        private static bool IsWaterPiece(Item item, Point3D p)
+        {
+            return item is Static && item.ItemID >= 0x1796 && item.ItemID <= 0x17B2 && item.Z <= p.Z;
         }
 
         public virtual bool CanMoveOver(IEntity entity)
