@@ -770,6 +770,9 @@ namespace Server.Multis
             if (SPlank != null)
                 SPlank.Location = new Point3D(X + (SPlank.X - old.X), Y + (SPlank.Y - old.Y), Z + (SPlank.Z - old.Z));
 
+            // Those logged out aboard come back where the ship has gone.
+            LoggedOutAboard.Moved(this, old);
+
             #region High Seas
             Region oldReg = Region.Find(old, Map);
             Region newReg = Region.Find(Location, Map);
@@ -2609,6 +2612,9 @@ namespace Server.Multis
             {
                 e.Location = Rotate(e.Location, count);
             }
+
+            // And so do those logged out aboard.
+            LoggedOutAboard.Turned(this, count);
 
             switch (facing)
             {
