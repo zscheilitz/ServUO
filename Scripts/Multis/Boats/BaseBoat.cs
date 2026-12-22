@@ -2582,7 +2582,7 @@ namespace Server.Multis
             {
                 if (o is Item item)
                 {
-                    if (CanMoveOver(item))
+                    if (CanMoveOver(item) || IsWaterPiece(item, Location))
                         continue;
 
                     if (item != this && Contains(item) && item.Visible && item.Z >= Z && !(item is TillerMan || item is Hold || item is Plank || item is RudderHandle))
@@ -2899,6 +2899,11 @@ namespace Server.Multis
         protected virtual bool CheckOnBoard(IEntity e)
         {
             if (e is Item && ((Item)e).IsVirtualItem)
+                return false;
+
+            // A piece of the sea the hull sails over (IsWaterPiece) is not cargo: carried, it went
+            // with the boat and left a gap where the decoration laid it.
+            if (e is Item && IsWaterPiece((Item)e, Location))
                 return false;
 
             return true;
